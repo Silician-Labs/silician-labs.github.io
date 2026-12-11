@@ -10,12 +10,18 @@ const links = [
 <header>
   <div class="titlebar stripes">
     <span class="titlebar__btn" aria-hidden="true"></span>
-    <p class="titlebar__label">Silician Labs — Est. 2026 // Estudio de software</p>
+    <p class="titlebar__label">
+      Silician Labs<span class="titlebar__extra"> — Est. 2026 // Estudio de software</span>
+    </p>
     <span class="titlebar__btn" aria-hidden="true"></span>
   </div>
 
-  <nav aria-label="Principal">
-    <ul>
+  <nav aria-label="Principal" data-nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" hidden>
+      <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="menu-toggle__label">MENÚ</span>
+    </button>
+    <ul id="nav-links">
       {links.map((l) => (
         <li><a href={l.href}>{l.label}</a></li>
       ))}
@@ -23,6 +29,37 @@ const links = [
     <span class="badge">[ APPS · WEB · SITIOS ]</span>
   </nav>
 </header>
+
+<script>
+  // Mobile menu. Without JS the toggle stays hidden and the links stay visible.
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+  const toggle = nav?.querySelector<HTMLButtonElement>('.menu-toggle');
+
+  if (nav && toggle) {
+    toggle.hidden = false;
+    nav.dataset.enhanced = '';
+
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      nav.toggleAttribute('data-open', open);
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    nav.querySelectorAll('#nav-links a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && nav.hasAttribute('data-open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>
 
 <style>
   .titlebar {
@@ -96,7 +133,89 @@ const links = [
     background: var(--white);
   }
 
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border: var(--border);
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .menu-toggle:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  .menu-toggle__icon {
+    display: grid;
+    gap: 3px;
+    width: 18px;
+  }
+
+  .menu-toggle__icon span {
+    height: 2px;
+    background: var(--ink);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+
+  [data-open] .menu-toggle__icon span:nth-child(1) {
+    transform: translateY(5px) rotate(45deg);
+  }
+
+  [data-open] .menu-toggle__icon span:nth-child(2) {
+    opacity: 0;
+  }
+
+  [data-open] .menu-toggle__icon span:nth-child(3) {
+    transform: translateY(-5px) rotate(-45deg);
+  }
+
   @media (max-width: 640px) {
-    .badge { display: none; }
+    .badge,
+    .titlebar__extra {
+      display: none;
+    }
+
+    nav {
+      padding: 12px 16px;
+    }
+
+    nav[data-enhanced] .menu-toggle:not([hidden]) {
+      display: inline-flex;
+    }
+
+    nav[data-enhanced] ul {
+      display: none;
+      flex-basis: 100%;
+      flex-direction: column;
+      margin-top: 8px;
+      border-top: var(--border);
+    }
+
+    nav[data-enhanced][data-open] ul {
+      display: flex;
+    }
+
+    nav[data-enhanced] li + li {
+      border-top: 1px dashed var(--ink);
+    }
+
+    nav[data-enhanced] ul a {
+      display: block;
+      padding: 14px 4px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-toggle__icon span {
+      transition: none;
+    }
   }
 </style>
