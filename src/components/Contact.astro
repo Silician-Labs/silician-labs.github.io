@@ -20,6 +20,9 @@ const email = 'silicianlabs@gmail.com';
     </div>
     <div class="contact__form">
       <ContactForm client:visible />
+      <noscript>
+        <p>El formulario necesita JavaScript. Escribinos a <a href={`mailto:${email}`}>{email}</a>.</p>
+      </noscript>
     </div>
   </div>
 </Window>

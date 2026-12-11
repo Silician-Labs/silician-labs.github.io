@@ -41,14 +41,14 @@ export default function ContactForm() {
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit}>
+    <form className={styles.form} onSubmit={handleSubmit} aria-busy={status === 'sending'}>
       <label className={styles.field}>
-        <span>Nombre</span>
+        <span>Nombre (obligatorio)</span>
         <input name="name" type="text" autoComplete="name" required />
       </label>
 
       <label className={styles.field}>
-        <span>Email</span>
+        <span>Email (obligatorio)</span>
         <input name="email" type="email" autoComplete="email" required />
       </label>
 
@@ -63,12 +63,19 @@ export default function ContactForm() {
       </label>
 
       <label className={styles.field}>
-        <span>Contanos el proyecto</span>
-        <textarea name="message" rows={5} required />
+        <span>Contanos el proyecto (obligatorio)</span>
+        <textarea name="message" rows={5} maxLength={2000} required />
       </label>
 
       {/* Honeypot anti-spam de Web3Forms: los humanos no lo ven */}
-      <input type="checkbox" name="botcheck" className={styles.honeypot} tabIndex={-1} aria-hidden="true" />
+      <input
+        type="checkbox"
+        name="botcheck"
+        className={styles.honeypot}
+        tabIndex={-1}
+        aria-hidden="true"
+        autoComplete="off"
+      />
 
       <button className="btn btn--primary" type="submit" disabled={status === 'sending'}>
         {status === 'sending' ? '[ Enviando… ]' : '[ Enviar ]'}

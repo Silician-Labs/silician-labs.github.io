@@ -10,10 +10,11 @@ import Footer from '../components/Footer.astro';
 ---
 
 <Base>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
   <div class="desktop">
     <div class="screen">
       <Header />
-      <main class="content dots">
+      <main id="main" class="content dots" tabindex="-1">
         <Hero />
         <Services />
         <Projects />
@@ -26,6 +27,25 @@ import Footer from '../components/Footer.astro';
 </Base>
 
 <style>
+  .skip-link {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    z-index: 10;
+    padding: 8px 12px;
+    background: var(--paper);
+    color: var(--ink);
+    border: var(--border);
+  }
+
+  .skip-link:focus {
+    top: 16px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
   .desktop {
     min-height: 100vh;
     padding: 40px 24px;

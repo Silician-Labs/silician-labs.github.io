@@ -16,7 +16,7 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft)).so
         <span slot="bar-end" class="tag">[ {data.status} ]</span>
         <div class="card">
           {data.screenshot ? (
-            <Image class="shot" src={data.screenshot} alt={`Captura de ${data.name}`} width={600} />
+            <Image class="shot" src={data.screenshot} alt={`Captura de ${data.name}`} width={600} loading="lazy" />
           ) : (
             <div class="shot shot--empty stripes" aria-hidden="true">
               <span>Captura de la app</span>
@@ -31,9 +31,21 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft)).so
           </div>
           {data.links && (
             <div class="links">
-              {data.links.appStore && <a href={data.links.appStore}>App Store ↗</a>}
-              {data.links.googlePlay && <a href={data.links.googlePlay}>Google Play ↗</a>}
-              {data.links.web && <a href={data.links.web}>Web ↗</a>}
+              {data.links.appStore && (
+                <a href={data.links.appStore} aria-label={`${data.name} en el App Store`}>
+                  App Store <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              {data.links.googlePlay && (
+                <a href={data.links.googlePlay} aria-label={`${data.name} en Google Play`}>
+                  Google Play <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              {data.links.web && (
+                <a href={data.links.web} aria-label={`Sitio web de ${data.name}`}>
+                  Web <span aria-hidden="true">↗</span>
+                </a>
+              )}
             </div>
           )}
         </div>

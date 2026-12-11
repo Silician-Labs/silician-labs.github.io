@@ -12,10 +12,21 @@ const {
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Silician Labs',
+  url: Astro.site?.href,
+  logo: new URL('/favicon.svg', Astro.site).href,
+  email: 'silicianlabs@gmail.com',
+  sameAs: ['https://github.com/Silician-Labs'],
+  address: { '@type': 'PostalAddress', addressLocality: 'Montevideo', addressCountry: 'UY' },
+};
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es-UY">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -30,6 +41,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="es_UY" />
+    <meta property="og:site_name" content="Silician Labs" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(organization)} />
   </head>
   <body>
     <slot />
