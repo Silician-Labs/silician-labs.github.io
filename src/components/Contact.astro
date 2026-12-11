@@ -1,27 +1,27 @@
 ---
 import Window from './Window.astro';
 import ContactForm from './ContactForm';
+import { getLang } from '../i18n';
+import { useTranslations } from '../i18n/ui';
 
+const t = useTranslations(getLang(Astro.currentLocale)).contact;
 const email = 'silicianlabs@gmail.com';
 ---
 
-<Window title="contacto.exe" as="section" id="contacto">
+<Window title={t.file} as="section" id="contacto">
   <div class="contact">
     <div class="contact__intro">
-      <h2>¿Tenés un proyecto en mente?</h2>
-      <p>
-        Contanos qué necesitás (una app, una web o una página) y te mandamos una propuesta con
-        alcance, plazos y presupuesto.
-      </p>
+      <h2>{t.title}</h2>
+      <p>{t.intro}</p>
       <div class="contact__links">
         <a class="btn" href={`mailto:${email}`}>{email}</a>
         <a class="btn" href="https://github.com/silician-labs">github.com/silician-labs</a>
       </div>
     </div>
     <div class="contact__form">
-      <ContactForm client:visible email={email} />
+      <ContactForm client:visible email={email} strings={t.form} />
       <noscript>
-        <p>El formulario necesita JavaScript. Escribinos a <a href={`mailto:${email}`}>{email}</a>.</p>
+        <p>{t.noscriptBefore} <a href={`mailto:${email}`}>{email}</a>.</p>
       </noscript>
     </div>
   </div>

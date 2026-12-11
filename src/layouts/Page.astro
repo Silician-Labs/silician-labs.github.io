@@ -1,0 +1,78 @@
+---
+/**
+ * Page frame shared by every page: retro "screen" window with header, main and footer.
+ * The language comes from the page route (Astro.currentLocale).
+ */
+import Base from './Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getLang } from '../i18n';
+import { useTranslations } from '../i18n/ui';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const t = useTranslations(getLang(Astro.currentLocale));
+---
+
+<Base title={Astro.props.title} description={Astro.props.description}>
+  <a class="skip-link" href="#main">{t.skipLink}</a>
+  <div class="desktop">
+    <div class="screen">
+      <Header />
+      <main id="main" class="content dots" tabindex="-1">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    z-index: 10;
+    padding: 8px 12px;
+    background: var(--paper);
+    color: var(--ink);
+    border: var(--border);
+  }
+
+  .skip-link:focus {
+    top: 16px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  .desktop {
+    min-height: 100vh;
+    padding: 40px 24px;
+  }
+
+  .screen {
+    max-width: 1240px;
+    margin: 0 auto;
+    background: var(--paper);
+    border: var(--border);
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+
+  .content {
+    padding: 40px 32px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  @media (max-width: 640px) {
+    .desktop { padding: 0; }
+    .screen { border: 0; box-shadow: none; }
+    .content { padding: 24px 16px 32px; gap: 36px; }
+  }
+</style>

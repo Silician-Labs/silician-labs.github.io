@@ -1,0 +1,71 @@
+---
+/** Retro window with readable long-form typography, for privacy policies and other legal pages. */
+import Window from './Window.astro';
+
+interface Props {
+  /** Title shown in the window bar, e.g. "privacy.txt". */
+  file: string;
+}
+---
+
+<Window title={Astro.props.file} variant="accent" as="article">
+  <div class="doc">
+    <slot />
+  </div>
+</Window>
+
+<style>
+  .doc {
+    max-width: 72ch;
+    padding: 24px 28px 32px;
+    background: var(--white);
+    line-height: 1.65;
+  }
+
+  .doc :global(h1) {
+    margin: 0 0 4px;
+    font-family: var(--font-display);
+    font-size: clamp(26px, 5vw, 36px);
+    line-height: 1.15;
+  }
+
+  .doc :global(h2) {
+    margin: 32px 0 8px;
+    font-family: var(--font-display);
+    font-size: 22px;
+  }
+
+  .doc :global(h3) {
+    margin: 20px 0 4px;
+    font-size: 16px;
+  }
+
+  .doc :global(p),
+  .doc :global(ul) {
+    margin: 0 0 14px;
+  }
+
+  .doc :global(ul) {
+    padding-left: 1.25em;
+  }
+
+  .doc :global(li + li) {
+    margin-top: 6px;
+  }
+
+  .doc :global(a) {
+    color: var(--accent-ink);
+  }
+
+  .doc :global(.meta) {
+    margin: 0 0 24px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+  }
+
+  @media (max-width: 640px) {
+    .doc {
+      padding: 20px 16px 24px;
+    }
+  }
+</style>

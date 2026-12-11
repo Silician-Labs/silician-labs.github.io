@@ -1,32 +1,62 @@
 ---
+import { getLang, htmlLang, languages, localizePath, translatePath, type Lang } from '../i18n';
+import { useTranslations } from '../i18n/ui';
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang).header;
+const home = localizePath('/', lang);
+
 const links = [
-  { href: '/#servicios', label: 'Servicios' },
-  { href: '/#proyectos', label: 'Proyectos' },
-  { href: '/#como-trabajamos', label: 'Cómo trabajamos' },
-  { href: '/#contacto', label: 'Contacto' },
+  { href: `${home}#servicios`, label: t.links.services },
+  { href: `${home}#proyectos`, label: t.links.projects },
+  { href: `${home}#como-trabajamos`, label: t.links.howWeWork },
+  { href: `${home}#contacto`, label: t.links.contact },
 ];
+
+const switcher = (Object.keys(languages) as Lang[]).map((l) => ({
+  lang: l,
+  code: l.toUpperCase(),
+  name: languages[l],
+  href: translatePath(Astro.url.pathname, l),
+  current: l === lang,
+}));
 ---
 
 <header>
   <div class="titlebar stripes">
     <span class="titlebar__btn" aria-hidden="true"></span>
     <p class="titlebar__label">
-      Silician Labs<span class="titlebar__extra"> — Est. 2026 // Estudio de software</span>
+      Silician Labs<span class="titlebar__extra"> — {t.tagline}</span>
     </p>
     <span class="titlebar__btn" aria-hidden="true"></span>
   </div>
 
-  <nav aria-label="Principal" data-nav>
+  <nav aria-label={t.navLabel} data-nav>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" hidden>
       <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
-      <span class="menu-toggle__label">MENÚ</span>
+      <span class="menu-toggle__label">{t.menu}</span>
     </button>
     <ul id="nav-links">
       {links.map((l) => (
         <li><a href={l.href}>{l.label}</a></li>
       ))}
     </ul>
-    <span class="badge">[ APPS · WEB · SITIOS ]</span>
+    <ul class="lang" aria-label={t.languageLabel}>
+      {switcher.map((s) => (
+        <li>
+          <a
+            href={s.href}
+            hreflang={htmlLang[s.lang]}
+            lang={htmlLang[s.lang]}
+            aria-label={s.name}
+            aria-current={s.current ? 'true' : undefined}
+          >
+            {s.code}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <span class="badge">{t.badge}</span>
   </nav>
 </header>
 
@@ -125,8 +155,30 @@ const links = [
     text-underline-offset: 4px;
   }
 
-  .badge {
+  .lang {
     margin-left: auto;
+    gap: 0;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .lang li + li::before {
+    content: '|';
+    padding: 0 8px;
+  }
+
+  .lang a {
+    padding: 10px 2px;
+  }
+
+  .lang a[aria-current='true'] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .badge {
     border: var(--border);
     padding: 4px 10px;
     font-size: 13px;
@@ -191,7 +243,13 @@ const links = [
       display: inline-flex;
     }
 
-    nav[data-enhanced] ul {
+    /* The language switcher stays on the toggle row; the links drop below it. */
+    .lang {
+      order: 1;
+    }
+
+    nav[data-enhanced] #nav-links {
+      order: 2;
       display: none;
       flex-basis: 100%;
       flex-direction: column;
@@ -199,15 +257,15 @@ const links = [
       border-top: var(--border);
     }
 
-    nav[data-enhanced][data-open] ul {
+    nav[data-enhanced][data-open] #nav-links {
       display: flex;
     }
 
-    nav[data-enhanced] li + li {
+    nav[data-enhanced] #nav-links li + li {
       border-top: 1px dashed var(--ink);
     }
 
-    nav[data-enhanced] ul a {
+    nav[data-enhanced] #nav-links a {
       display: block;
       padding: 14px 4px;
     }

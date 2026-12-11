@@ -12,9 +12,13 @@ const projects = defineCollection({
     z.object({
       code: z.string(), // EXP-01, EXP-02…
       name: z.string(),
-      status: z.enum(['EN DESARROLLO', 'EN PRUEBAS', 'PUBLICADA', 'PRÓXIMAMENTE']),
+      status: z.enum(['IN DEVELOPMENT', 'IN TESTING', 'PUBLISHED', 'COMING SOON']),
       platforms: z.array(z.enum(['iOS', 'Android', 'Web'])).min(1),
       summary: z.string(),
+      // name/summary are English (default language). Optional Spanish copy for /es/;
+      // falls back to the English text when missing.
+      name_es: z.string().optional(),
+      summary_es: z.string().optional(),
       order: z.number().default(99),
       screenshot: image().optional(),
       links: z

@@ -28,35 +28,59 @@ npm run preview   # sirve dist/ localmente
 ```
 src/
 ├── styles/global.css        # tokens (colores, fuentes, bordes, sombras) + .btn, .tag
-├── layouts/Base.astro       # <head>, SEO y Open Graph
-├── pages/index.astro        # arma la página
+├── i18n/
+│   ├── index.ts             # idiomas, idioma por defecto y helpers de rutas
+│   └── ui.ts                # todos los textos de la interfaz, en inglés y en español
+├── layouts/
+│   ├── Base.astro           # <head>, SEO, Open Graph y hreflang
+│   └── Page.astro           # marco de página: header, main y footer
+├── pages/
+│   ├── index.astro          # home en inglés (/)
+│   ├── apps/commander-finder/privacy.astro   # política de privacidad en inglés
+│   └── es/                  # las mismas páginas en español (/es/...)
 ├── components/
+│   ├── HomePage.astro       # arma la home (la usan / y /es/)
+│   ├── LegalDocument.astro  # ventana con tipografía para textos legales
 │   ├── Window.astro         # ventana retro reutilizable (barra + contenido)
-│   ├── Header.astro         # barra de título + menú
+│   ├── Header.astro         # barra de título, menú y selector de idioma
 │   ├── Hero.astro
 │   ├── Device.astro         # ilustración SVG del hero
-│   ├── Services.astro       # lee src/data/services.ts
+│   ├── Services.astro
 │   ├── Projects.astro       # lee la colección "projects"
 │   ├── HowWeWork.astro
 │   ├── Contact.astro
 │   ├── ContactForm.tsx      # isla React → Web3Forms
 │   └── Footer.astro
-├── data/services.ts
 ├── content.config.ts        # esquema de la colección "projects"
 └── content/projects/*.md    # una app por archivo
 ```
 
+## Idiomas
+
+El sitio está en inglés (idioma por defecto, sin prefijo en la URL) y en español (bajo `/es/`),
+con el i18n nativo de Astro (`i18n` en `astro.config.mjs`).
+
+- **Textos de la interfaz:** están en `src/i18n/ui.ts`. Agregá cada texto nuevo primero en `en`
+  y después en `es`. Si falta una traducción, `npm run check` falla.
+- **Páginas nuevas:** creá la versión en inglés en `src/pages/` y la versión en español en la
+  misma ruta dentro de `src/pages/es/`. Cada página tiene que existir en los dos idiomas, porque
+  el selector de idioma y las etiquetas `hreflang` enlazan siempre a la otra versión.
+- **Textos largos** (como las políticas de privacidad): van escritos directamente en cada página,
+  uno por idioma.
+
 ## Agregar o editar una app del portfolio
 
-Creá o editá un `.md` en `src/content/projects/`:
+Creá o editá un `.md` en `src/content/projects/`. `name` y `summary` van en inglés; `name_es` y
+`summary_es` son opcionales y, si faltan, la versión en español usa el texto en inglés:
 
 ```md
 ---
 code: EXP-04
 name: Padel UY
-status: EN PRUEBAS          # EN DESARROLLO | EN PRUEBAS | PUBLICADA | PRÓXIMAMENTE
+status: IN TESTING          # IN DEVELOPMENT | IN TESTING | PUBLISHED | COMING SOON
 platforms: ["iOS", "Android"]
-summary: Encontrá y sumate a partidos de pádel en Uruguay.
+summary: Find and join padel games in Uruguay.
+summary_es: Encontrá y sumate a partidos de pádel en Uruguay.
 order: 4
 screenshot: ./capturas/padel-uy.png   # opcional, ruta relativa al .md
 links:

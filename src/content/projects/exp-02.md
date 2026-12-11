@@ -1,7 +1,7 @@
 ---
 code: EXP-02
 name: "[NOMBRE DE LA APP]"
-status: EN PRUEBAS
+status: IN TESTING
 platforms: ["iOS", "Android"]
 summary: "[Descripción breve: qué hace la app y para quién es.]"
 order: 2

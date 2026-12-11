@@ -1,7 +1,7 @@
 ---
 code: EXP-03
 name: "[NOMBRE DE LA APP]"
-status: PRÓXIMAMENTE
+status: COMING SOON
 platforms: ["Web"]
 summary: "[Descripción breve: qué hace la app y para quién es.]"
 order: 3

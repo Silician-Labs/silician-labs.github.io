@@ -1,28 +1,14 @@
 ---
-const principles = [
-  {
-    title: 'ALCANCE POR ESCRITO',
-    text: 'Antes de programar acordamos qué se construye, en qué plazo y a qué precio. Si algo cambia, se conversa antes.',
-  },
-  {
-    title: 'AVANCES QUE PODÉS PROBAR',
-    text: 'Cada entrega es una versión que abrís en tu celular o navegador, no un informe.',
-  },
-  {
-    title: 'TODO QUEDA A TU NOMBRE',
-    text: 'El código, el dominio y las cuentas de App Store y Google Play son tuyos.',
-  },
-  {
-    title: 'DESPUÉS DEL LANZAMIENTO',
-    text: 'Corregimos errores y actualizamos cuando cambian iOS, Android o las librerías.',
-  },
-];
+import { getLang } from '../i18n';
+import { useTranslations } from '../i18n/ui';
+
+const t = useTranslations(getLang(Astro.currentLocale)).howWeWork;
 ---
 
 <section id="como-trabajamos" class="how" aria-labelledby="como-title">
-  <h2 id="como-title" class="section-title"><span aria-hidden="true">&gt; </span>CÓMO TRABAJAMOS<span class="caret" aria-hidden="true">_</span></h2>
+  <h2 id="como-title" class="section-title"><span aria-hidden="true">&gt; </span>{t.title}<span class="caret" aria-hidden="true">_</span></h2>
   <ol>
-    {principles.map((p, i) => (
+    {t.principles.map((p, i) => (
       <li>
         <span class="label">{String(i + 1).padStart(2, '0')} // {p.title}</span>
         <p>{p.text}</p>

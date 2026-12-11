@@ -1,4 +1,8 @@
 ---
+import { getLang } from '../i18n';
+import { useTranslations } from '../i18n/ui';
+
+const t = useTranslations(getLang(Astro.currentLocale)).footer;
 const now = new Date();
 const year = now.getFullYear();
 
@@ -17,8 +21,8 @@ const version = `v${parts.day}.${parts.month}.${parts.year}`;
 ---
 
 <footer>
-  <span>SILICIAN LABS // MONTEVIDEO, URUGUAY // © {year}</span>
-  <span>SISTEMA OK ▪ {version}</span>
+  <span>SILICIAN LABS // {t.location} // © {year}</span>
+  <span>{t.status} ▪ {version}</span>
 </footer>
 
 <style>

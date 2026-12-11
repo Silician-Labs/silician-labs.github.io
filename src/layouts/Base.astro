@@ -1,17 +1,26 @@
 ---
 import '../styles/global.css';
+import { defaultLang, getLang, htmlLang, languages, ogLocale, translatePath, type Lang } from '../i18n';
+import { useTranslations } from '../i18n/ui';
 
 interface Props {
   title?: string;
   description?: string;
 }
 
-const {
-  title = 'Silician Labs — Apps móviles, web apps y sitios',
-  description = 'Estudio de software de Montevideo. Diseñamos, programamos y publicamos apps para iOS y Android, aplicaciones web y sitios.',
-} = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+
+const { title = t.meta.title, description = t.meta.description } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
+
+// Every page exists in every language, so each one links to all its translations.
+const alternates = (Object.keys(languages) as Lang[]).map((l) => ({
+  hreflang: htmlLang[l],
+  href: new URL(translatePath(Astro.url.pathname, l), Astro.site).href,
+}));
+const xDefault = new URL(translatePath(Astro.url.pathname, defaultLang), Astro.site).href;
 
 const organization = {
   '@context': 'https://schema.org',
@@ -26,13 +35,15 @@ const organization = {
 ---
 
 <!doctype html>
-<html lang="es-UY">
+<html lang={htmlLang[lang]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={xDefault} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#007FFF" />
 
@@ -40,7 +51,10 @@ const organization = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content="es_UY" />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    {(Object.keys(languages) as Lang[])
+      .filter((l) => l !== lang)
+      .map((l) => <meta property="og:locale:alternate" content={ogLocale[l]} />)}
     <meta property="og:site_name" content="Silician Labs" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />

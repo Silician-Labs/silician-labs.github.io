@@ -1,7 +1,7 @@
 ---
 code: EXP-01
 name: "[NOMBRE DE LA APP]"
-status: EN DESARROLLO
+status: IN DEVELOPMENT
 platforms: ["iOS", "Android"]
 summary: "[Descripción breve: qué hace la app y para quién es.]"
 order: 1

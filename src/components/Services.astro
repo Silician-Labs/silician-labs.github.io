@@ -1,12 +1,15 @@
 ---
 import Window from './Window.astro';
-import { services } from '../data/services';
+import { getLang } from '../i18n';
+import { useTranslations } from '../i18n/ui';
+
+const t = useTranslations(getLang(Astro.currentLocale)).services;
 ---
 
 <section id="servicios" class="services" aria-labelledby="servicios-title">
-  <h2 id="servicios-title" class="section-title">SERVICIOS</h2>
+  <h2 id="servicios-title" class="section-title">{t.title}</h2>
   <div class="grid">
-    {services.map((s) => (
+    {t.items.map((s) => (
       <Window title={s.file} variant="accent" as="article">
         <div class="card">
           <h3>{s.title}</h3>

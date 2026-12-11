@@ -1,273 +1,149 @@
 ---
-import Base from '../../../layouts/Base.astro';
-import Header from '../../../components/Header.astro';
-import Footer from '../../../components/Footer.astro';
-import Window from '../../../components/Window.astro';
+import Page from '../../../layouts/Page.astro';
+import LegalDocument from '../../../components/LegalDocument.astro';
 
 const app = 'Commander Finder';
 const email = 'silicianlabs@gmail.com';
-const updated = '11 de diciembre de 2026';
+const updated = 'December 11, 2026';
 ---
 
-<Base
-  title={`Política de privacidad — ${app} · Silician Labs`}
-  description={`Qué datos recolecta ${app}, para qué los usa y cómo podés pedir que se borren.`}
+<Page
+  title={`Privacy Policy — ${app} · Silician Labs`}
+  description={`What data ${app} collects, how it is used and how to request its deletion.`}
 >
-  <a class="skip-link" href="#main">Saltar al contenido</a>
-  <div class="desktop">
-    <div class="screen">
-      <Header />
-      <main id="main" class="content dots" tabindex="-1">
-        <Window title="privacidad.txt" variant="accent" as="article">
-          <div class="policy">
-            <h1>Política de privacidad de {app}</h1>
-            <p class="meta">Última actualización: {updated}</p>
+  <LegalDocument file="privacy.txt">
+    <h1>{app} Privacy Policy</h1>
+    <p class="meta">Last updated: {updated}</p>
 
-            <p>
-              {app} es una app para encontrar jugadores de Commander (Magic: The Gathering) cerca
-              tuyo y armar partidas. La desarrolla y publica <strong>Silician Labs</strong>, con base
-              en Montevideo, Uruguay. Esta política explica qué datos recolecta la app, para qué los
-              usa, con quién los comparte y qué derechos tenés.
-            </p>
-            <p>
-              Si tenés dudas, escribinos a <a href={`mailto:${email}`}>{email}</a>.
-            </p>
+    <p>
+      {app} is an app to find Commander (Magic: The Gathering) players near you and set up games.
+      It is developed and published by <strong>Silician Labs</strong>, based in Montevideo,
+      Uruguay. This policy explains what data the app collects, what it is used for, who it is
+      shared with and what your rights are.
+    </p>
+    <p>If you have any questions, email us at <a href={`mailto:${email}`}>{email}</a>.</p>
 
-            <h2>1. Datos que recolectamos</h2>
+    <h2>1. Data we collect</h2>
 
-            <h3>Cuenta</h3>
-            <ul>
-              <li>
-                <strong>Email y contraseña</strong>, para crear tu cuenta e iniciar sesión. La
-                contraseña se guarda cifrada (hash) y nunca la vemos.
-              </li>
-            </ul>
+    <h3>Account</h3>
+    <ul>
+      <li>
+        <strong>Email and password</strong>, to create your account and sign in. The password is
+        stored hashed and we never see it.
+      </li>
+    </ul>
 
-            <h3>Perfil</h3>
-            <ul>
-              <li><strong>Apodo</strong> (obligatorio). Es visible para otros jugadores.</li>
-              <li>
-                <strong>Nombre completo, email de contacto, teléfono y zona habitual</strong>
-                (opcionales). Cada uno tiene su propio interruptor de visibilidad y por defecto
-                ninguno se muestra a otros jugadores.
-              </li>
-              <li>Tu nivel de juego preferido (bracket) y tu radio de búsqueda.</li>
-            </ul>
+    <h3>Profile</h3>
+    <ul>
+      <li><strong>Nickname</strong> (required). It is visible to other players.</li>
+      <li>
+        <strong>Full name, contact email, phone number and usual area</strong> (optional). Each one
+        has its own visibility switch, and by default none of them is shown to other players.
+      </li>
+      <li>Your preferred game level (bracket) and your search radius.</li>
+    </ul>
 
-            <h3>Mazos</h3>
-            <ul>
-              <li>
-                Nombre del mazo, comandante, nivel (bracket) y, si lo cargás, un link a Moxfield o
-                Archidekt.
-              </li>
-            </ul>
+    <h3>Decks</h3>
+    <ul>
+      <li>Deck name, commander, level (bracket) and, if you add it, a Moxfield or Archidekt link.</li>
+    </ul>
 
-            <h3>Partidas y chat</h3>
-            <ul>
-              <li>
-                Las partidas que creás: nivel, cantidad de jugadores, tipo de lugar (tienda, lugar
-                público o privado), dirección, horario y una nota opcional.
-              </li>
-              <li>A qué partidas te unís y los mensajes que mandás en el chat de cada partida.</li>
-            </ul>
+    <h3>Games and chat</h3>
+    <ul>
+      <li>
+        The games you create: level, number of players, type of venue (store, public place or
+        private place), address, time and an optional note.
+      </li>
+      <li>Which games you join and the messages you send in each game's chat.</li>
+    </ul>
 
-            <h3>Ubicación</h3>
-            <ul>
-              <li>
-                Con tu permiso, la app usa la <strong>ubicación aproximada del dispositivo</strong>
-                mientras la estás usando, para mostrarte partidas cercanas. Esa ubicación se usa
-                para calcular distancias y <strong>no se guarda</strong>.
-              </li>
-              <li>
-                Cuando creás una partida, guardamos las coordenadas del lugar de la partida. Nunca
-                se muestran a otros jugadores: solo ven la distancia aproximada en kilómetros. La
-                dirección se muestra según lo que elijas al crear la partida: siempre, cuando la
-                partida se completa, o solo por el chat.
-              </li>
-              <li>
-                Podés negar el permiso de ubicación. En ese caso no vas a poder buscar partidas
-                cercanas.
-              </li>
-            </ul>
+    <h3>Location</h3>
+    <ul>
+      <li>
+        With your permission, the app uses the <strong>approximate location of your device</strong>
+        while you are using it, to show you nearby games. That location is used to calculate
+        distances and <strong>is not stored</strong>.
+      </li>
+      <li>
+        When you create a game, we store the coordinates of the game's venue. They are never shown
+        to other players: they only see the approximate distance in kilometers. The address is shown
+        according to what you choose when creating the game: always, once the game is full, or only
+        through the chat.
+      </li>
+      <li>You can deny the location permission. In that case you will not be able to search for nearby games.</li>
+    </ul>
 
-            <h3>Datos en tu dispositivo</h3>
-            <ul>
-              <li>La app guarda tu sesión en el dispositivo para que no tengas que iniciar sesión cada vez.</li>
-            </ul>
+    <h3>Data on your device</h3>
+    <ul>
+      <li>The app stores your session on your device so you do not have to sign in every time.</li>
+    </ul>
 
-            <h3>Lo que no recolectamos</h3>
-            <ul>
-              <li>
-                No usamos publicidad, herramientas de analítica ni rastreo entre apps, y no vendemos
-                tus datos.
-              </li>
-            </ul>
+    <h3>What we do not collect</h3>
+    <ul>
+      <li>We do not use advertising, analytics or cross-app tracking tools, and we do not sell your data.</li>
+    </ul>
 
-            <h2>2. Para qué usamos los datos</h2>
-            <ul>
-              <li>Crear y mantener tu cuenta.</li>
-              <li>Mostrarte partidas cercanas y permitirte crear partidas o unirte a ellas.</li>
-              <li>Mostrar tu perfil y tus mazos a otros jugadores, según la visibilidad que elijas.</li>
-              <li>Permitir el chat entre los jugadores de una partida.</li>
-              <li>Mantener la seguridad del servicio y prevenir abusos.</li>
-            </ul>
+    <h2>2. How we use the data</h2>
+    <ul>
+      <li>To create and maintain your account.</li>
+      <li>To show you nearby games and let you create or join games.</li>
+      <li>To show your profile and decks to other players, according to the visibility you choose.</li>
+      <li>To enable the chat between the players of a game.</li>
+      <li>To keep the service secure and prevent abuse.</li>
+    </ul>
 
-            <h2>3. Con quién compartimos los datos</h2>
-            <ul>
-              <li>
-                <strong>Otros jugadores</strong>: tu apodo, los datos de perfil que marques como
-                visibles, tus mazos, las partidas en las que participás y tus mensajes en el chat
-                de esas partidas.
-              </li>
-              <li>
-                <strong>Supabase</strong>: el proveedor que aloja la base de datos y el sistema de
-                cuentas de la app. Procesa los datos en nuestro nombre y no los usa para fines
-                propios.
-              </li>
-              <li>
-                Autoridades, solo si una ley u orden judicial nos obliga a hacerlo.
-              </li>
-            </ul>
-            <p>Los datos viajan cifrados entre la app y los servidores (HTTPS).</p>
+    <h2>3. Who we share the data with</h2>
+    <ul>
+      <li>
+        <strong>Other players</strong>: your nickname, the profile data you mark as visible, your
+        decks, the games you take part in and your messages in those games' chats.
+      </li>
+      <li>
+        <strong>Supabase</strong>: the provider that hosts the app's database and account system. It
+        processes the data on our behalf and does not use it for its own purposes.
+      </li>
+      <li>Authorities, only if a law or court order requires us to.</li>
+    </ul>
+    <p>Data is encrypted in transit between the app and the servers (HTTPS).</p>
 
-            <h2>4. Cuánto tiempo guardamos los datos</h2>
-            <p>
-              Guardamos tus datos mientras tu cuenta exista. Cuando la borrás, se eliminan tu
-              cuenta, tu perfil, tus mazos, las partidas que creaste, tu participación en otras
-              partidas y tus mensajes.
-            </p>
+    <h2>4. How long we keep the data</h2>
+    <p>
+      We keep your data for as long as your account exists. When you delete it, we delete your
+      account, your profile, your decks, the games you created, your participation in other games
+      and your messages.
+    </p>
 
-            <h2 id="borrar-cuenta">5. Cómo borrar tu cuenta y tus datos</h2>
-            <p>
-              Podés pedir que borremos tu cuenta y todos tus datos escribiendo a
-              <a href={`mailto:${email}?subject=Borrar%20mi%20cuenta%20de%20Commander%20Finder`}>{email}</a>
-              desde el email con el que te registraste, con el asunto “Borrar mi cuenta de {app}”.
-              Lo hacemos en un plazo máximo de 30 días y te confirmamos por email.
-            </p>
+    <h2 id="delete-account">5. How to delete your account and data</h2>
+    <p>
+      You can ask us to delete your account and all your data by emailing
+      <a href={`mailto:${email}?subject=Delete%20my%20Commander%20Finder%20account`}>{email}</a>
+      from the email address you signed up with, with the subject “Delete my {app} account”. We do
+      it within 30 days at most and confirm it by email.
+    </p>
 
-            <h2>6. Tus derechos</h2>
-            <p>
-              Según la Ley N.º 18.331 de Protección de Datos Personales de Uruguay, podés pedir
-              acceso a tus datos, su corrección o actualización y su eliminación. La mayoría de los
-              datos de perfil los podés editar directamente desde la app. Para cualquier otro
-              pedido, escribinos a <a href={`mailto:${email}`}>{email}</a>.
-            </p>
+    <h2>6. Your rights</h2>
+    <p>
+      Under Uruguay's Personal Data Protection Law (Law No. 18,331), you can request access to your
+      data, its correction or update, and its deletion. You can edit most of your profile data
+      directly in the app. For any other request, email us at <a href={`mailto:${email}`}>{email}</a>.
+    </p>
 
-            <h2>7. Menores de edad</h2>
-            <p>
-              {app} no está dirigida a menores de 13 años y no recolectamos sus datos a sabiendas.
-              Si creés que un menor de 13 años nos dio datos personales, escribinos y los borramos.
-            </p>
+    <h2>7. Children</h2>
+    <p>
+      {app} is not directed to children under 13, and we do not knowingly collect their data. If
+      you believe a child under 13 has given us personal data, email us and we will delete it.
+    </p>
 
-            <h2>8. Cambios a esta política</h2>
-            <p>
-              Si cambiamos esta política, publicamos la nueva versión en esta misma página y
-              actualizamos la fecha de arriba. Si el cambio es importante, también te avisamos en
-              la app.
-            </p>
+    <h2>8. Changes to this policy</h2>
+    <p>
+      If we change this policy, we publish the new version on this same page and update the date
+      above. If the change is significant, we also let you know in the app.
+    </p>
 
-            <h2>9. Contacto</h2>
-            <p>
-              Silician Labs — Montevideo, Uruguay<br />
-              <a href={`mailto:${email}`}>{email}</a>
-            </p>
-          </div>
-        </Window>
-      </main>
-      <Footer />
-    </div>
-  </div>
-</Base>
-
-<style>
-  .skip-link {
-    position: absolute;
-    left: 16px;
-    top: -100px;
-    z-index: 10;
-    padding: 8px 12px;
-    background: var(--paper);
-    color: var(--ink);
-    border: var(--border);
-  }
-
-  .skip-link:focus {
-    top: 16px;
-  }
-
-  main:focus {
-    outline: none;
-  }
-
-  .desktop {
-    min-height: 100vh;
-    padding: 40px 24px;
-  }
-
-  .screen {
-    max-width: 1240px;
-    margin: 0 auto;
-    background: var(--paper);
-    border: var(--border);
-    box-shadow: 8px 8px 0 var(--ink);
-  }
-
-  .content {
-    padding: 40px 32px 48px;
-  }
-
-  .policy {
-    max-width: 72ch;
-    padding: 24px 28px 32px;
-    background: var(--white);
-    line-height: 1.65;
-  }
-
-  .policy h1 {
-    margin: 0 0 4px;
-    font-family: var(--font-display);
-    font-size: clamp(26px, 5vw, 36px);
-    line-height: 1.15;
-  }
-
-  .policy h2 {
-    margin: 32px 0 8px;
-    font-family: var(--font-display);
-    font-size: 22px;
-  }
-
-  .policy h3 {
-    margin: 20px 0 4px;
-    font-size: 16px;
-  }
-
-  .policy p,
-  .policy ul {
-    margin: 0 0 14px;
-  }
-
-  .policy ul {
-    padding-left: 1.25em;
-  }
-
-  .policy li + li {
-    margin-top: 6px;
-  }
-
-  .policy a {
-    color: var(--accent-ink);
-  }
-
-  .policy .meta {
-    margin: 0 0 24px;
-    font-family: var(--font-mono);
-    font-size: 14px;
-  }
-
-  @media (max-width: 640px) {
-    .desktop { padding: 0; }
-    .screen { border: 0; box-shadow: none; }
-    .content { padding: 24px 12px 32px; }
-    .policy { padding: 20px 16px 24px; }
-  }
-</style>
+    <h2>9. Contact</h2>
+    <p>
+      Silician Labs — Montevideo, Uruguay<br />
+      <a href={`mailto:${email}`}>{email}</a>
+    </p>
+  </LegalDocument>
+</Page>
