@@ -4,6 +4,21 @@
   gap: 16px;
 }
 
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fallback {
+  margin: 0;
+  font-size: 15px;
+}
+
 .field {
   display: flex;
   flex-direction: column;

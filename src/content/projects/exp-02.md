@@ -5,6 +5,7 @@ status: EN PRUEBAS
 platforms: ["iOS", "Android"]
 summary: "[Descripción breve: qué hace la app y para quién es.]"
 order: 2
+draft: true # placeholder: set to false once the real app data is filled in
 # screenshot: ./capturas/exp-02.png
 # links:
 #   appStore: https://apps.apple.com/...
