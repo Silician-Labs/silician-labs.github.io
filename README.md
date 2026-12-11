@@ -76,11 +76,7 @@ Si falta un campo o tiene un valor inválido, el build falla con un error claro 
 
 ## Pendientes
 
-- [x] Dominio en `astro.config.mjs` (`site`): `https://silician-labs.github.io`.
-- [x] Email en `src/components/Contact.astro`: `silicianlabs@gmail.com`.
-- [ ] Clave de Web3Forms (ver "Formulario de contacto").
-- [ ] Nombre, descripción y capturas de cada app en `src/content/projects/`.
-- [ ] Imagen Open Graph (`public/og.png`, 1200×630) y su `<meta property="og:image">` en `Base.astro`.
+Ver [PENDING.md](PENDING.md).
 
 ## Deploy
 
