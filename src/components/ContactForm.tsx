@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type SubmitEvent } from 'react';
 import styles from './ContactForm.module.css';
 
 type Status = 'idle' | 'sending' | 'ok' | 'error';
@@ -12,7 +12,7 @@ const ACCESS_KEY = import.meta.env.PUBLIC_WEB3FORMS_KEY as string | undefined;
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>('idle');
 
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!ACCESS_KEY) {
       console.warn('Falta PUBLIC_WEB3FORMS_KEY en .env');
