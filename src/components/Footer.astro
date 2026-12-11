@@ -1,0 +1,21 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <span>SILICIAN LABS // MONTEVIDEO, URUGUAY // © {year}</span>
+  <span>SISTEMA OK ▪ v1.0.0</span>
+</footer>
+
+<style>
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding: 10px 16px;
+    border-top: var(--border);
+    font-size: 13px;
+    background: var(--panel);
+  }
+</style>

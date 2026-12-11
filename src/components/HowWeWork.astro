@@ -1,0 +1,86 @@
+---
+const principles = [
+  {
+    title: 'ALCANCE POR ESCRITO',
+    text: 'Antes de programar acordamos qué se construye, en qué plazo y a qué precio. Si algo cambia, se conversa antes.',
+  },
+  {
+    title: 'AVANCES QUE PODÉS PROBAR',
+    text: 'Cada entrega es una versión que abrís en tu celular o navegador, no un informe.',
+  },
+  {
+    title: 'TODO QUEDA A TU NOMBRE',
+    text: 'El código, el dominio y las cuentas de App Store y Google Play son tuyos.',
+  },
+  {
+    title: 'DESPUÉS DEL LANZAMIENTO',
+    text: 'Corregimos errores y actualizamos cuando cambian iOS, Android o las librerías.',
+  },
+];
+---
+
+<section id="como-trabajamos" class="how" aria-labelledby="como-title">
+  <h2 id="como-title" class="section-title">&gt; CÓMO TRABAJAMOS<span class="caret" aria-hidden="true">_</span></h2>
+  <ol>
+    {principles.map((p, i) => (
+      <li>
+        <span class="label">{String(i + 1).padStart(2, '0')} // {p.title}</span>
+        <p>{p.text}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .how {
+    background: var(--ink);
+    color: var(--paper);
+    border: var(--border);
+    box-shadow: 6px 6px 0 var(--accent);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .caret {
+    animation: blink 1.1s steps(1) infinite;
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 28px;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .label {
+    font-size: 13px;
+    color: var(--accent-soft);
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 640px) {
+    .how { padding: 28px 20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .caret { animation: none; }
+  }
+</style>

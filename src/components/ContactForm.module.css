@@ -1,0 +1,40 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+  font: inherit;
+  font-weight: 400;
+  font-size: 16px;
+  padding: 12px;
+  border: var(--border);
+  background: var(--white);
+  color: var(--ink);
+  border-radius: 0;
+  box-shadow: inset 3px 3px 0 var(--panel);
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.honeypot {
+  display: none;
+}
+
+.status {
+  min-height: 1.5em;
+  font-size: 14px;
+}

@@ -1,0 +1,102 @@
+---
+const links = [
+  { href: '#servicios', label: 'Servicios' },
+  { href: '#proyectos', label: 'Proyectos' },
+  { href: '#como-trabajamos', label: 'Cómo trabajamos' },
+  { href: '#contacto', label: 'Contacto' },
+];
+---
+
+<header>
+  <div class="titlebar stripes">
+    <span class="titlebar__btn" aria-hidden="true"></span>
+    <p class="titlebar__label">Silician Labs — Est. 2026 // Estudio de software</p>
+    <span class="titlebar__btn" aria-hidden="true"></span>
+  </div>
+
+  <nav aria-label="Principal">
+    <ul>
+      {links.map((l) => (
+        <li><a href={l.href}>{l.label}</a></li>
+      ))}
+    </ul>
+    <span class="badge">[ APPS · WEB · SITIOS ]</span>
+  </nav>
+</header>
+
+<style>
+  .titlebar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 10px;
+    background-color: var(--accent);
+    border-bottom: var(--border);
+  }
+
+  .titlebar__btn {
+    width: 18px;
+    height: 18px;
+    border: var(--border);
+    background: var(--paper);
+    flex-shrink: 0;
+  }
+
+  .titlebar__label {
+    flex: 1;
+    justify-self: center;
+    margin: 0 auto;
+    max-width: max-content;
+    background: var(--paper);
+    border: var(--border);
+    padding: 2px 14px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 15px;
+    text-align: center;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 28px;
+    padding: 12px 24px;
+    border-bottom: var(--border);
+    font-size: 15px;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav a {
+    display: inline-block;
+    padding: 10px 0;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .badge {
+    margin-left: auto;
+    border: var(--border);
+    padding: 4px 10px;
+    font-size: 13px;
+    background: var(--white);
+  }
+
+  @media (max-width: 640px) {
+    .badge { display: none; }
+  }
+</style>

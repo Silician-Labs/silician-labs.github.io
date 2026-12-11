@@ -1,0 +1,57 @@
+---
+import Window from './Window.astro';
+import { services } from '../data/services';
+---
+
+<section id="servicios" class="services" aria-labelledby="servicios-title">
+  <h2 id="servicios-title" class="section-title">SERVICIOS</h2>
+  <div class="grid">
+    {services.map((s) => (
+      <Window title={s.file} variant="accent" as="article">
+        <div class="card">
+          <h3>{s.title}</h3>
+          <p>{s.description}</p>
+          <p class="stack">STACK: {s.stack}</p>
+        </div>
+      </Window>
+    ))}
+  </div>
+</section>
+
+<style>
+  .services {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+  }
+
+  h3 {
+    font-size: 24px;
+  }
+
+  p {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .stack {
+    margin-top: auto;
+    font-size: 13px;
+    border-top: 2px dashed var(--ink);
+    padding-top: 10px;
+  }
+</style>

@@ -1,0 +1,14 @@
+---
+code: EXP-02
+name: "[NOMBRE DE LA APP]"
+status: EN PRUEBAS
+platforms: ["iOS", "Android"]
+summary: "[Descripción breve: qué hace la app y para quién es.]"
+order: 2
+# screenshot: ./capturas/exp-02.png
+# links:
+#   appStore: https://apps.apple.com/...
+#   googlePlay: https://play.google.com/store/apps/details?id=...
+---
+
+Notas internas del proyecto (no se muestran en la landing por ahora).

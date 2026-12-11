@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import Projects from '../components/Projects.astro';
+import HowWeWork from '../components/HowWeWork.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base>
+  <div class="desktop">
+    <div class="screen">
+      <Header />
+      <main class="content dots">
+        <Hero />
+        <Services />
+        <Projects />
+        <HowWeWork />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .desktop {
+    min-height: 100vh;
+    padding: 40px 24px;
+  }
+
+  .screen {
+    max-width: 1240px;
+    margin: 0 auto;
+    background: var(--paper);
+    border: var(--border);
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+
+  .content {
+    padding: 40px 32px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  @media (max-width: 640px) {
+    .desktop { padding: 0; }
+    .screen { border: 0; box-shadow: none; }
+    .content { padding: 24px 16px 32px; gap: 36px; }
+  }
+</style>

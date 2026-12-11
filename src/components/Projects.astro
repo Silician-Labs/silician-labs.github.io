@@ -1,0 +1,110 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Window from './Window.astro';
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<section id="proyectos" class="projects" aria-labelledby="proyectos-title">
+  <h2 id="proyectos-title" class="section-title">PROYECTOS PROPIOS (LABS)</h2>
+  <div class="grid">
+    {projects.map(({ data }) => (
+      <Window title={data.code} as="article">
+        <span slot="bar-end" class="tag">[ {data.status} ]</span>
+        <div class="card">
+          {data.screenshot ? (
+            <Image class="shot" src={data.screenshot} alt={`Captura de ${data.name}`} width={600} />
+          ) : (
+            <div class="shot shot--empty stripes" aria-hidden="true">
+              <span>Captura de la app</span>
+            </div>
+          )}
+          <h3>{data.name}</h3>
+          <p>{data.summary}</p>
+          <div class="meta">
+            {data.platforms.map((p) => (
+              <span class="tag">[ {p} ]</span>
+            ))}
+          </div>
+          {data.links && (
+            <div class="links">
+              {data.links.appStore && <a href={data.links.appStore}>App Store ↗</a>}
+              {data.links.googlePlay && <a href={data.links.googlePlay}>Google Play ↗</a>}
+              {data.links.web && <a href={data.links.web}>Web ↗</a>}
+            </div>
+          )}
+        </div>
+      </Window>
+    ))}
+  </div>
+</section>
+
+<style>
+  .projects {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .shot {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border: var(--border);
+  }
+
+  .shot--empty {
+    background-color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .shot--empty span {
+    background: var(--paper);
+    border: var(--border);
+    padding: 4px 10px;
+    font-size: 13px;
+  }
+
+  h3 {
+    font-size: 22px;
+  }
+
+  p {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .meta,
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+
+  .meta {
+    gap: 8px;
+  }
+
+  .links a {
+    font-weight: 600;
+    font-size: 14px;
+  }
+</style>

@@ -1,0 +1,63 @@
+---
+/**
+ * Ventana retro reutilizable: barra de título + contenido.
+ * variant="accent" usa la barra azul rayada; "plain" la gris.
+ */
+interface Props {
+  title: string;
+  variant?: 'accent' | 'plain';
+  as?: 'section' | 'article' | 'div';
+  id?: string;
+  class?: string;
+}
+
+const { title, variant = 'plain', as: Tag = 'div', id, class: className } = Astro.props;
+---
+
+<Tag id={id} class:list={['window', className]}>
+  <div class:list={['window__bar', { 'window__bar--accent stripes': variant === 'accent' }]}>
+    <span class="window__btn" aria-hidden="true"></span>
+    <span class="window__title">{title}</span>
+    <slot name="bar-end" />
+  </div>
+  <slot />
+</Tag>
+
+<style>
+  .window {
+    background: var(--white);
+    border: var(--border);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .window__bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    border-bottom: var(--border);
+    background: var(--panel);
+    font-size: 13px;
+  }
+
+  .window__bar--accent {
+    background-color: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+  }
+
+  .window__btn {
+    width: 12px;
+    height: 12px;
+    border: var(--border);
+    background: var(--paper);
+    flex-shrink: 0;
+  }
+
+  .window__title {
+    flex: 1;
+    font-weight: 600;
+  }
+</style>

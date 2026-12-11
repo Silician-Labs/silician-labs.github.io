@@ -1,0 +1,90 @@
+---
+import Window from './Window.astro';
+import Device from './Device.astro';
+---
+
+<Window title="inicio.exe" as="section" class="hero">
+  <div class="hero__body">
+    <div class="hero__text">
+      <span class="hero__kicker">MONTEVIDEO, URUGUAY</span>
+      <h1>SILICIAN LABS</h1>
+      <p class="hero__lead">Apps móviles, aplicaciones web y sitios. De la idea a producción.</p>
+      <p class="hero__desc">
+        Un estudio de software de Montevideo. Diseñamos, programamos y publicamos apps para iOS y
+        Android, aplicaciones web y páginas, y las mantenemos después del lanzamiento.
+      </p>
+      <div class="hero__ctas">
+        <a class="btn btn--primary" href="#contacto">[ Contanos tu proyecto ]</a>
+        <a class="btn" href="#servicios">[ Ver servicios ]</a>
+      </div>
+    </div>
+    <div class="hero__art">
+      <Device />
+    </div>
+  </div>
+</Window>
+
+<style>
+  .hero__body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px;
+    padding: 48px 40px;
+  }
+
+  .hero__text {
+    flex: 999 1 480px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .hero__kicker {
+    align-self: flex-start;
+    background: var(--ink);
+    color: var(--white);
+    font-size: 13px;
+    padding: 4px 10px;
+    letter-spacing: 0.08em;
+  }
+
+  h1 {
+    font-weight: 700;
+    font-size: clamp(48px, 7vw, 92px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    text-shadow: 4px 4px 0 var(--accent);
+  }
+
+  .hero__lead {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(26px, 3vw, 38px);
+    line-height: 1.15;
+  }
+
+  .hero__desc {
+    font-size: 17px;
+    line-height: 1.6;
+    max-width: 600px;
+  }
+
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 8px;
+  }
+
+  .hero__art {
+    flex: 1 1 300px;
+    display: flex;
+    justify-content: center;
+  }
+
+  @media (max-width: 640px) {
+    .hero__body { padding: 32px 20px; }
+  }
+</style>
