@@ -19,7 +19,7 @@ export default defineConfig({
     sitemap({
       i18n: {
         defaultLocale: 'en',
-        locales: { es: 'es-UY', en: 'en' },
+        locales: { en: 'en', es: 'es' },
       },
     }),
   ],

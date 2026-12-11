@@ -1,5 +1,5 @@
 ---
-import { getLang, htmlLang, languages, localizePath, translatePath, type Lang } from '../i18n';
+import { getLang, hrefLang, htmlLang, languages, localizePath, translatePath, type Lang } from '../i18n';
 import { useTranslations } from '../i18n/ui';
 
 const lang = getLang(Astro.currentLocale);
@@ -46,7 +46,7 @@ const switcher = (Object.keys(languages) as Lang[]).map((l) => ({
         <li>
           <a
             href={s.href}
-            hreflang={htmlLang[s.lang]}
+            hreflang={hrefLang[s.lang]}
             lang={htmlLang[s.lang]}
             aria-label={s.name}
             aria-current={s.current ? 'true' : undefined}

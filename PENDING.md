@@ -4,11 +4,17 @@ Lo que falta para que la web de Silician Labs esté completa. Marcar cada ítem 
 
 ## Antes de publicar la primera app
 
-- [ ] **Páginas de privacidad y soporte por app.** Google Play y App Store Connect piden una URL
-      de política de privacidad y una de soporte para cada app. Crear una ruta por app (por
-      ejemplo `src/pages/apps/<slug>/privacidad.astro` y `soporte.astro`) con los datos que
-      recolecta esa app, los servicios con los que los comparte y cómo pedir el borrado de la
-      cuenta. Estas URLs quedan registradas en las tiendas: no moverlas después de publicarlas.
+- [x] **Política de privacidad de Commander Finder.** `src/pages/apps/commander-finder/privacy.astro`
+      (inglés, https://silician-labs.github.io/apps/commander-finder/privacy/) y su versión en
+      español en `src/pages/es/apps/commander-finder/privacy.astro`.
+- [ ] **Página de soporte de Commander Finder.** App Store Connect pide una URL de soporte.
+      Crear `src/pages/apps/commander-finder/support.astro` y su versión en
+      `src/pages/es/apps/commander-finder/support.astro`.
+- [ ] **Páginas de privacidad y soporte para cada app nueva.** Por cada app, crear
+      `src/pages/apps/<slug>/privacy.astro` y `support.astro`, con su versión en `src/pages/es/`,
+      con los datos que recolecta esa app, los servicios con los que los comparte y cómo pedir
+      el borrado de la cuenta. Estas URLs quedan registradas en las tiendas: no moverlas después
+      de publicarlas.
 - [ ] **Apps reales en `src/content/projects/`.** Las tres entradas actuales son plantillas con
       `draft: true`. Completar nombre, descripción, plataformas, capturas y links, y pasar
       `draft` a `false`.

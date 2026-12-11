@@ -8,8 +8,14 @@ export type Lang = keyof typeof languages;
 
 export const defaultLang: Lang = 'en';
 
-/** Value for <html lang> and hreflang. */
+/** Value for <html lang>: the copy is written in Rioplatense Spanish. */
 export const htmlLang: Record<Lang, string> = { en: 'en', es: 'es-UY' };
+
+/**
+ * Value for hreflang (and the sitemap in astro.config.mjs). Generic language codes, so the
+ * Spanish version is offered to every Spanish speaker, not only to users in Uruguay.
+ */
+export const hrefLang: Record<Lang, string> = { en: 'en', es: 'es' };
 
 /** Value for og:locale. */
 export const ogLocale: Record<Lang, string> = { en: 'en_US', es: 'es_UY' };
