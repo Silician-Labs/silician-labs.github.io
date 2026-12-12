@@ -107,3 +107,30 @@ Ver [PENDING.md](PENDING.md).
 Se publica en GitHub Pages, en https://silicianlabs.com (dominio propio; https://silician-labs.github.io redirige ahí), con el workflow
 `.github/workflows/deploy.yml` (acción oficial `withastro/action`). Cada push a `main`
 compila y despliega el sitio. En Settings > Pages, la fuente tiene que ser **GitHub Actions**.
+
+El repositorio tiene que ser **público**: con el plan gratis de GitHub, Pages no funciona en
+repos privados (si se hace privado, el sitio da 404). No hay nada sensible en el repo: la clave
+de Web3Forms es pública por diseño y termina igual en el HTML.
+
+## Infraestructura
+
+| Qué | Dónde | Detalle |
+|---|---|---|
+| Dominio | Porkbun | `silicianlabs.com`, renovación automática, WHOIS privado |
+| DNS | Porkbun | `ALIAS` raíz y `CNAME www` → `silician-labs.github.io`; `MX` y SPF de Porkbun para el reenvío de email |
+| Verificación del dominio | GitHub, org Silician-Labs > Settings > Pages | Registro `TXT` `_github-pages-challenge-Silician-Labs` en Porkbun. No borrarlo |
+| Hosting | GitHub Pages | Repo `Silician-Labs/silician-labs.github.io`, fuente GitHub Actions, HTTPS forzado |
+| Email | Porkbun, reenvío gratis | `hello@silicianlabs.com` y `support@silicianlabs.com` → `silicianlabs@gmail.com`. Solo recibe: se responde desde Gmail |
+| Formulario | Web3Forms | Form "Silician Labs Contact"; clave en la variable `PUBLIC_WEB3FORMS_KEY` del repo |
+
+Las casillas pagas de Porkbun (Email Hosting) no se usan.
+
+## URLs para las tiendas
+
+Estas URLs quedan cargadas en Google Play y App Store Connect: no moverlas.
+
+| App | Privacy policy | Soporte |
+|---|---|---|
+| Commander Finder | https://silicianlabs.com/apps/commander-finder/privacy/ | Pendiente (ver PENDING.md) |
+
+Email de contacto para las fichas: `support@silicianlabs.com`.

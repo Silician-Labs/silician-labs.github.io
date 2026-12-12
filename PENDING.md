@@ -21,7 +21,7 @@ Lo que falta para que la web de Silician Labs esté completa. Marcar cada ítem 
 
 ## Contacto
 
-- [ ] **Clave de Web3Forms.** Crear la clave en [web3forms.com](https://web3forms.com) con
+- [x] **Clave de Web3Forms.** Crear la clave en [web3forms.com](https://web3forms.com) con
       `silicianlabs@gmail.com` y cargarla en GitHub como variable del repositorio
       `PUBLIC_WEB3FORMS_KEY` (Settings > Secrets and variables > Actions > Variables).
       Mientras falte, la web muestra el email en lugar del formulario.
