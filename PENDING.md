@@ -58,7 +58,7 @@ Solo el dominio: sin el pack con `.net`, sin hosting y sin email pago.
 - [x] **Configurar el dominio en el repo** (Settings > Pages > Custom domain) y activar
       "Enforce HTTPS" cuando aparezca (puede tardar hasta 24 horas).
 - [x] **Actualizar el sitio:** `site` en `astro.config.mjs` y el `Sitemap` de `public/robots.txt`.
-- [x] **Reenvío de email** en Porkbun: `hola@silicianlabs.com` y `soporte@silicianlabs.com` →
+- [x] **Reenvío de email** en Porkbun: `hello@silicianlabs.com` y `support@silicianlabs.com` (inglés como idioma oficial) →
       `silicianlabs@gmail.com`. Es solo para recibir: las respuestas se mandan desde
       `silicianlabs@gmail.com`.
 - [ ] **Actualizar las URLs cargadas en las tiendas** (privacy policy y soporte de cada app).
