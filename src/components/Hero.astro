@@ -459,27 +459,10 @@ const notes = [t.notes.scope, t.notes.versions, t.notes.owner, t.notes.after];
       font-size: 19px;
     }
 
-    /* The three picks stay on one row on phones. */
+    /* On phones the picks stack, one per line. */
     .pick__options {
-      flex-wrap: nowrap;
-      gap: 0 14px;
-    }
-
-    .pick__option {
-      gap: 7px;
-      font-size: 17px;
-      white-space: nowrap;
-    }
-
-    .pick__box {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-    }
-
-    .pick__box::after {
-      width: 10px;
-      height: 10px;
+      flex-direction: column;
+      gap: 14px;
     }
 
     /* On phones the notes become a numbered list under the drawing. */
@@ -537,15 +520,4 @@ const notes = [t.notes.scope, t.notes.versions, t.notes.owner, t.notes.after];
     }
   }
 
-  /* Smallest phones (320px): tighten the row so the longest language still fits. */
-  @media (max-width: 359px) {
-    .pick__options {
-      gap: 0 10px;
-    }
-
-    .pick__option {
-      gap: 5px;
-      font-size: 16px;
-    }
-  }
 </style>
