@@ -55,7 +55,7 @@ Solo el dominio: sin el pack con `.net`, sin hosting y sin email pago.
       de `www` a `silician-labs.github.io`.
 - [x] **Verificar el dominio en la org** Silician-Labs (Organization settings > Pages > Add a
       domain), con el registro `TXT` que indica GitHub.
-- [ ] **Configurar el dominio en el repo** (Settings > Pages > Custom domain) y activar
+- [x] **Configurar el dominio en el repo** (Settings > Pages > Custom domain) y activar
       "Enforce HTTPS" cuando aparezca (puede tardar hasta 24 horas).
 - [x] **Actualizar el sitio:** `site` en `astro.config.mjs` y el `Sitemap` de `public/robots.txt`.
 - [ ] **Reenvío de email** en Porkbun: `hola@silicianlabs.com` y `soporte@silicianlabs.com` →
