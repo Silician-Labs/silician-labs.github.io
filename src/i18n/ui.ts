@@ -28,7 +28,7 @@ const es: UI = {
     title: 'Tu app, dibujada, construida y publicada.',
     desc: 'Diseñamos, programamos y publicamos apps para iOS y Android, aplicaciones web y sitios para clientes de cualquier lugar, y las mantenemos después del lanzamiento.',
     pickLegend: '¿Qué dibujamos?',
-    pickOptions: ['Una app', 'Una aplicación web', 'Un sitio'],
+    pickOptions: ['Una app', 'Una app web', 'Un sitio'],
     pickSubmit: 'Empezar el proyecto',
     drawingLabel: 'Dibujo técnico del proyecto elegido, con anotaciones',
     notes: {
