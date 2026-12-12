@@ -14,7 +14,6 @@ const t = useTranslations(getLang(Astro.currentLocale)).services;
         <th role="columnheader" scope="col" class="parts__no"><span class="visually-hidden">#</span></th>
         <th role="columnheader" scope="col">{t.columns.item}</th>
         <th role="columnheader" scope="col">{t.columns.description}</th>
-        <th role="columnheader" scope="col">{t.columns.stack}</th>
       </tr>
     </thead>
     <tbody role="rowgroup">
@@ -23,7 +22,6 @@ const t = useTranslations(getLang(Astro.currentLocale)).services;
           <td role="cell" class="parts__no">{String.fromCharCode(65 + i)}</td>
           <th role="rowheader" scope="row">{s.title}</th>
           <td role="cell">{s.description}</td>
-          <td role="cell" class="parts__stack">{s.stack}</td>
         </tr>
       ))}
     </tbody>
@@ -92,12 +90,6 @@ const t = useTranslations(getLang(Astro.currentLocale)).services;
     color: var(--pen-ink);
   }
 
-  .parts__stack {
-    width: 22%;
-    font-weight: 600;
-    color: var(--pen-ink) !important;
-  }
-
   .parts tbody tr:last-child > * {
     border-bottom: 0;
   }
@@ -156,10 +148,6 @@ const t = useTranslations(getLang(Astro.currentLocale)).services;
       width: auto;
       font-size: 26px;
       margin-bottom: 8px;
-    }
-
-    .parts__stack {
-      margin-top: 8px;
     }
 
     tbody .parts__no {

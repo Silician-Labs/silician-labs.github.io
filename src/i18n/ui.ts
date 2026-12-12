@@ -41,24 +41,21 @@ const es: UI = {
   },
   services: {
     title: 'Servicios',
-    columns: { item: 'Pieza', description: 'Qué es', stack: 'Con qué' },
+    columns: { item: 'Pieza', description: 'Qué es' },
     items: [
       {
         title: 'Apps móviles',
         description:
           'Apps para iOS y Android con un solo código, publicadas en App Store y Google Play.',
-        stack: 'React Native · Expo',
       },
       {
         title: 'Aplicaciones web',
         description:
           'Paneles de gestión, sistemas de reservas y herramientas internas que se usan desde el navegador.',
-        stack: 'React · Python',
       },
       {
         title: 'Sitios y landings',
         description: 'Páginas rápidas que se ven bien en el celular y son fáciles de actualizar.',
-        stack: 'Astro · React · HTML/CSS',
       },
     ],
   },
@@ -164,24 +161,21 @@ const en = {
   },
   services: {
     title: 'Services',
-    columns: { item: 'Item', description: 'What it is', stack: 'Built with' },
+    columns: { item: 'Item', description: 'What it is' },
     items: [
       {
         title: 'Mobile apps',
         description:
           'iOS and Android apps from a single codebase, published on the App Store and Google Play.',
-        stack: 'React Native · Expo',
       },
       {
         title: 'Web applications',
         description:
           'Dashboards, booking systems and internal tools that run in the browser.',
-        stack: 'React · Python',
       },
       {
         title: 'Websites and landing pages',
         description: 'Fast pages that look good on a phone and are easy to update.',
-        stack: 'Astro · React · HTML/CSS',
       },
     ],
   },
