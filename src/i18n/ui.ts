@@ -12,7 +12,7 @@ const es: UI = {
   },
   skipLink: 'Saltar al contenido',
   header: {
-    tagline: 'Estudio de software · desde 2026',
+    tagline: 'Estudio de software',
     navLabel: 'Principal',
     menu: 'MENÚ',
     languageLabel: 'Idioma',
@@ -134,7 +134,7 @@ const en = {
   },
   skipLink: 'Skip to content',
   header: {
-    tagline: 'Software studio · since 2026',
+    tagline: 'Software studio',
     navLabel: 'Main',
     menu: 'MENU',
     languageLabel: 'Language',
