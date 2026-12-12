@@ -31,10 +31,10 @@ Lo que falta para que la web de Silician Labs esté completa. Marcar cada ítem 
 
 ## SEO y redes
 
-- [ ] **Imagen para compartir.** Crear `public/og.png` (1200×630) y agregar en
+- [x] **Imagen para compartir.** Crear `public/og.png` (1200×630) y agregar en
       `src/layouts/Base.astro` las etiquetas `og:image`, `og:image:width`, `og:image:height`,
       `og:image:alt` y `twitter:image`, y pasar `twitter:card` a `summary_large_image`.
-- [ ] **Ícono para iOS.** Agregar `public/apple-touch-icon.png` (180×180) y su
+- [x] **Ícono para iOS.** Agregar `public/apple-touch-icon.png` (180×180) y su
       `<link rel="apple-touch-icon">` en `Base.astro`.
 
 ## Mejoras opcionales

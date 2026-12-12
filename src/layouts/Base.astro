@@ -22,6 +22,9 @@ const alternates = (Object.keys(languages) as Lang[]).map((l) => ({
 }));
 const xDefault = new URL(translatePath(Astro.url.pathname, defaultLang), Astro.site).href;
 
+const ogImage = new URL('/og.png', Astro.site).href;
+const ogImageAlt = 'Silician Labs: your app, drawn, built and shipped. A technical drawing of a phone app on grid paper.';
+
 const organization = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -45,6 +48,7 @@ const organization = {
     {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
     <link rel="alternate" hreflang="x-default" href={xDefault} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#007FFF" />
 
     <meta property="og:type" content="website" />
@@ -56,7 +60,13 @@ const organization = {
       .filter((l) => l !== lang)
       .map((l) => <meta property="og:locale:alternate" content={ogLocale[l]} />)}
     <meta property="og:site_name" content="Silician Labs" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
 
