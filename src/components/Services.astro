@@ -1,5 +1,5 @@
 ---
-import Window from './Window.astro';
+/** Services as the sheet's parts list: one numbered row per item, ruled like a bill of materials. */
 import { getLang } from '../i18n';
 import { useTranslations } from '../i18n/ui';
 
@@ -8,53 +8,153 @@ const t = useTranslations(getLang(Astro.currentLocale)).services;
 
 <section id="servicios" class="services" aria-labelledby="servicios-title">
   <h2 id="servicios-title" class="section-title">{t.title}</h2>
-  <div class="grid">
-    {t.items.map((s) => (
-      <Window title={s.file} variant="accent" as="article">
-        <div class="card">
-          <h3>{s.title}</h3>
-          <p>{s.description}</p>
-          <p class="stack">STACK: {s.stack}</p>
-        </div>
-      </Window>
-    ))}
-  </div>
+  <table class="parts" role="table">
+    <thead role="rowgroup">
+      <tr role="row">
+        <th role="columnheader" scope="col" class="parts__no"><span class="visually-hidden">#</span></th>
+        <th role="columnheader" scope="col">{t.columns.item}</th>
+        <th role="columnheader" scope="col">{t.columns.description}</th>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      {t.items.map((s, i) => (
+        <tr role="row">
+          <td role="cell" class="parts__no">{String.fromCharCode(65 + i)}</td>
+          <th role="rowheader" scope="row">{s.title}</th>
+          <td role="cell">{s.description}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
 </section>
 
 <style>
   .services {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-    gap: 24px;
+    gap: 32px;
+    padding: 72px 56px;
+    border-bottom: var(--line);
   }
 
-  .card {
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    flex: 1;
+  .parts {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--paper);
+    border: var(--line);
   }
 
-  h3 {
-    font-size: 24px;
+  .parts th,
+  .parts td {
+    padding: 20px 24px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: var(--line);
   }
 
-  p {
-    font-size: 15px;
-    line-height: 1.55;
+  .parts tr > * + * {
+    border-left: 1px solid var(--grid-major);
   }
 
-  .stack {
-    margin-top: auto;
-    font-size: 13px;
-    border-top: 2px dashed var(--ink);
-    padding-top: 10px;
+  .parts thead th {
+    padding: 10px 24px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    background: var(--pen-wash);
+  }
+
+  .parts tbody th {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 30px;
+    line-height: 1;
+    width: 30%;
+  }
+
+  .parts tbody td {
+    font-size: 18px;
+    color: var(--ink-soft);
+  }
+
+  .parts__no {
+    width: 64px;
+    text-align: center !important;
+  }
+
+  tbody .parts__no {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--pen-ink);
+  }
+
+  .parts tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* Phones: each row becomes a ruled block. */
+  @media (max-width: 720px) {
+    .services {
+      padding: 48px 20px;
+    }
+
+    /* Column names stay available to screen readers. */
+    .parts thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .parts,
+    .parts tbody,
+    .parts tr,
+    .parts th,
+    .parts td {
+      display: block;
+      width: auto;
+    }
+
+    .parts tr {
+      position: relative;
+      padding: 20px 20px 20px 64px;
+      border-bottom: var(--line);
+    }
+
+    .parts tbody tr:last-child {
+      border-bottom: 0;
+    }
+
+    .parts th,
+    .parts td {
+      padding: 0;
+      border: 0 !important;
+    }
+
+    .parts tbody th {
+      width: auto;
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    tbody .parts__no {
+      position: absolute;
+      left: 20px;
+      top: 20px;
+      width: auto;
+    }
   }
 </style>

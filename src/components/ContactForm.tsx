@@ -1,4 +1,4 @@
-import { useEffect, useState, type SubmitEvent } from 'react';
+import { useEffect, useRef, useState, type SubmitEvent } from 'react';
 import styles from './ContactForm.module.css';
 import type { ContactFormStrings } from '../i18n/ui';
 
@@ -9,6 +9,13 @@ interface Props {
   email: string;
   /** Copy in the page language (src/i18n/ui.ts). */
   strings: ContactFormStrings;
+}
+
+/** Need chosen in the hero (window.silicianNeed), or the first option. */
+function pickedNeed(options: string[]): string {
+  if (typeof window === 'undefined') return options[0];
+  const index = (window as Window & { silicianNeed?: number }).silicianNeed;
+  return (index !== undefined && options[index]) || options[0];
 }
 
 const ACCESS_KEY = import.meta.env.PUBLIC_WEB3FORMS_KEY as string | undefined;
@@ -23,9 +30,29 @@ export default function ContactForm({ email, strings: t }: Props) {
   // never fall back to a native request that would put the message in the URL.
   const [hydrated, setHydrated] = useState(false);
 
+  // The hero's pick form chooses the need before this island may hydrate.
+  const [need, setNeed] = useState(t.needOptions[0]);
+  const nameRef = useRef<HTMLInputElement>(null);
+
+  // The hero asked for focus before the fields were enabled: take it now.
+  useEffect(() => {
+    const w = window as Window & { silicianFocusName?: boolean };
+    if (hydrated && w.silicianFocusName) {
+      w.silicianFocusName = false;
+      nameRef.current?.focus({ preventScroll: true });
+    }
+  }, [hydrated]);
+
   useEffect(() => {
     setHydrated(true);
-  }, []);
+    setNeed(pickedNeed(t.needOptions));
+    const onPick = (event: Event) => {
+      const index = Number((event as CustomEvent<number>).detail);
+      setNeed(t.needOptions[index] ?? t.needOptions[0]);
+    };
+    window.addEventListener('silician:need', onPick);
+    return () => window.removeEventListener('silician:need', onPick);
+  }, [t.needOptions]);
 
   const mailto = <a href={`mailto:${email}`}>{email}</a>;
 
@@ -52,6 +79,7 @@ export default function ContactForm({ email, strings: t }: Props) {
       const json = await res.json();
       if (json.success) {
         form.reset();
+        setNeed(t.needOptions[0]);
         setStatus('ok');
       } else {
         setStatus('error');
@@ -71,7 +99,7 @@ export default function ContactForm({ email, strings: t }: Props) {
       <fieldset className={styles.fields} disabled={!hydrated}>
         <label className={styles.field}>
           <span>{t.name}</span>
-          <input name="name" type="text" autoComplete="name" required />
+          <input ref={nameRef} name="name" type="text" autoComplete="name" required />
         </label>
 
         <label className={styles.field}>
@@ -81,7 +109,7 @@ export default function ContactForm({ email, strings: t }: Props) {
 
         <label className={styles.field}>
           <span>{t.need}</span>
-          <select name="tipo" defaultValue={t.needOptions[0]}>
+          <select name="tipo" value={need} onChange={(e) => setNeed(e.target.value)}>
             {t.needOptions.map((option) => (
               <option key={option}>{option}</option>
             ))}
@@ -108,7 +136,7 @@ export default function ContactForm({ email, strings: t }: Props) {
         </button>
       </fieldset>
 
-      <p className={styles.status} role="status" aria-live="polite">
+      <p className={styles.status} data-status={status} role="status" aria-live="polite">
         {status === 'ok' && t.ok}
         {status === 'error' && (
           <>

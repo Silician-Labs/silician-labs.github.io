@@ -1,75 +1,90 @@
 ---
-import Window from './Window.astro';
+/** Contact sheet: what to expect, direct links, and the inquiry form. */
 import ContactForm from './ContactForm';
 import { getLang } from '../i18n';
 import { useTranslations } from '../i18n/ui';
 
 const t = useTranslations(getLang(Astro.currentLocale)).contact;
-const email = 'silicianlabs@gmail.com';
+const email = 'hello@silicianlabs.com';
 ---
 
-<Window title={t.file} as="section" id="contacto">
-  <div class="contact">
-    <div class="contact__intro">
-      <h2>{t.title}</h2>
-      <p>{t.intro}</p>
-      <div class="contact__links">
-        <a class="btn" href={`mailto:${email}`}>{email}</a>
-        <a class="btn" href="https://github.com/silician-labs">github.com/silician-labs</a>
-      </div>
-    </div>
-    <div class="contact__form">
-      <ContactForm client:visible email={email} strings={t.form} />
-      <noscript>
-        <p>{t.noscriptBefore} <a href={`mailto:${email}`}>{email}</a>.</p>
-      </noscript>
-    </div>
+<section id="contacto" class="contact" aria-labelledby="contacto-title" tabindex="-1">
+  <div class="contact__intro">
+    <h2 id="contacto-title" class="section-title">{t.title}</h2>
+    <p>{t.intro}</p>
+    <ul class="contact__links">
+      <li><a href={`mailto:${email}`}>{email}</a></li>
+      <li><a href="https://github.com/Silician-Labs">github.com/Silician-Labs</a></li>
+    </ul>
   </div>
-</Window>
+  <div class="contact__form">
+    <ContactForm client:idle email={email} strings={t.form} />
+    <noscript>
+      <p>{t.noscriptBefore} <a href={`mailto:${email}`}>{email}</a>.</p>
+    </noscript>
+  </div>
+</section>
 
 <style>
   .contact {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 32px 48px;
-    padding: 40px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 48px 64px;
+    padding: 72px 56px;
+    scroll-margin-top: 16px;
+  }
+
+  .contact:focus {
+    outline: none;
   }
 
   .contact__intro {
-    flex: 1 1 340px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+    display: grid;
+    align-content: start;
+    gap: 24px;
   }
 
-  h2 {
-    font-size: 34px;
-    line-height: 1.1;
-  }
-
-  p {
-    font-size: 16px;
-    line-height: 1.6;
+  .contact__intro p {
+    font-size: 20px;
+    color: var(--ink-soft);
+    max-width: 28em;
   }
 
   .contact__links {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    padding-top: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
   }
 
-  .contact__links .btn {
-    font-size: 15px;
-    word-break: break-all;
+  .contact__links a {
+    overflow-wrap: anywhere;
   }
 
   .contact__form {
-    flex: 1 1 360px;
+    border: var(--line);
+    background: var(--paper);
+    padding: 32px;
   }
 
-  @media (max-width: 640px) {
-    .contact { padding: 28px 20px; }
+  @media (max-width: 1000px) {
+    .contact {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .contact {
+      padding: 48px 20px;
+      gap: 32px;
+    }
+
+    .contact__form {
+      padding: 20px;
+    }
   }
 </style>
