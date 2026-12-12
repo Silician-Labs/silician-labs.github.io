@@ -1,14 +1,16 @@
 # Silician Labs — sitio web
 
 Landing de Silician Labs: estudio de software (apps móviles, aplicaciones web y sitios).
-Estética retro de escritorio de los 90 con `#007FFF` como primario.
+Diseño "engineering pad": papel cuadriculado y dibujo técnico en birome azul, con `#007FFF` como
+primario (ver [DESIGN.md](DESIGN.md)).
 
 ## Stack
 
 - [Astro 7](https://astro.build): HTML estático, sin JS salvo en las islas.
-- React 19 solo para el formulario de contacto (`client:visible`).
+- React 19 solo para el formulario de contacto (`client:idle`).
 - CSS plano con variables. Los tokens de marca están en `src/styles/global.css`.
-- Fuentes autoalojadas con `@fontsource` (Space Grotesk + IBM Plex Mono, subset latin).
+- Fuentes autoalojadas con `@fontsource` (Barlow Semi Condensed, Barlow y Architects Daughter,
+  subset latin).
 
 ## Requisitos
 
@@ -27,30 +29,28 @@ npm run preview   # sirve dist/ localmente
 
 ```
 src/
-├── styles/global.css        # tokens (colores, fuentes, bordes, sombras) + .btn, .tag
+├── styles/global.css        # tokens (colores, papel, fuentes, líneas) + .btn, .hand
 ├── i18n/
 │   ├── index.ts             # idiomas, idioma por defecto y helpers de rutas
 │   └── ui.ts                # todos los textos de la interfaz, en inglés y en español
 ├── layouts/
 │   ├── Base.astro           # <head>, SEO, Open Graph y hreflang
-│   └── Page.astro           # marco de página: header, main y footer
+│   └── Page.astro           # la hoja: borde de dibujo, header, main y footer
 ├── pages/
 │   ├── index.astro          # home en inglés (/)
 │   ├── apps/commander-finder/privacy.astro   # política de privacidad en inglés
 │   └── es/                  # las mismas páginas en español (/es/...)
 ├── components/
 │   ├── HomePage.astro       # arma la home (la usan / y /es/)
-│   ├── LegalDocument.astro  # ventana con tipografía para textos legales
-│   ├── Window.astro         # ventana retro reutilizable (barra + contenido)
-│   ├── Header.astro         # barra de título, menú y selector de idioma
-│   ├── Hero.astro
-│   ├── Device.astro         # ilustración SVG del hero
-│   ├── Services.astro
+│   ├── LegalDocument.astro  # hoja con tipografía para textos legales
+│   ├── Header.astro         # rótulo superior: marca, menú y selector de idioma
+│   ├── Hero.astro           # título, dibujos SVG (app, web app, sitio) y selector
+│   ├── Services.astro       # lista de piezas (tabla)
 │   ├── Projects.astro       # lee la colección "projects"
-│   ├── HowWeWork.astro
+│   ├── HowWeWork.astro      # notas generales, numeradas como las del dibujo
 │   ├── Contact.astro
 │   ├── ContactForm.tsx      # isla React → Web3Forms
-│   └── Footer.astro
+│   └── Footer.astro         # cuadro de rótulo
 ├── content.config.ts        # esquema de la colección "projects"
 └── content/projects/*.md    # una app por archivo
 ```

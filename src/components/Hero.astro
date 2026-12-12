@@ -178,9 +178,9 @@ const notes = [t.notes.scope, t.notes.versions, t.notes.owner, t.notes.after];
           <circle cx="342" cy="364" r="4" /><circle cx="356" cy="524" r="4" />
         </g>
         <text class="dim" x="188" y="600">1440</text>
-        <text class="dim" x="22" y="320" transform="rotate(-90 22 320)">scroll</text>
+        <text class="dim" x="22" y="320" transform="rotate(-90 22 320)">{t.dims.scroll}</text>
         <text class="mark-letter" x="112" y="160">B</text>
-        <text class="dim" x="300" y="312">fold</text>
+        <text class="dim" x="300" y="312">{t.dims.fold}</text>
       </g>
       <g class="tags">
         <circle cx="410" cy="88" r="13" /><text x="410" y="93">1</text>
@@ -206,8 +206,17 @@ const notes = [t.notes.scope, t.notes.versions, t.notes.owner, t.notes.after];
       (window as Window & { silicianNeed?: number }).silicianNeed = value;
       window.dispatchEvent(new CustomEvent('silician:need', { detail: value }));
       const target = document.getElementById('contacto');
-      target?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-      target?.querySelector<HTMLInputElement>('input[name="name"]')?.focus({ preventScroll: true });
+      if (!target) return;
+      target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      // The form may not be hydrated yet (its fields stay disabled) or may be the email fallback:
+      // move focus to the section now and let the form take it once it can.
+      const name = target.querySelector<HTMLInputElement>('input[name="name"]');
+      if (name && !name.matches(':disabled')) {
+        name.focus({ preventScroll: true });
+      } else {
+        target.focus({ preventScroll: true });
+        (window as Window & { silicianFocusName?: boolean }).silicianFocusName = true;
+      }
     });
   });
 </script>
@@ -345,7 +354,6 @@ const notes = [t.notes.scope, t.notes.versions, t.notes.owner, t.notes.after];
 
   .pen .d1 { stroke-width: 3; }
   .pen .d3 { stroke-width: 2; animation-delay: 0.35s; }
-  .pen .d3.fill { fill: var(--pen-wash); }
   .pen .d3.solid { fill: var(--pen); }
   .pen .d4 { stroke-width: 1.5; animation-delay: 0.6s; }
   .pen .d5 { stroke-width: 1.5; animation-delay: 0.8s; }
@@ -423,9 +431,8 @@ const notes = [t.notes.scope, t.notes.versions, t.notes.owner, t.notes.after];
   .drawing__notes li {
     position: absolute;
     left: 56.6%;
-    width: 44%;
+    width: 43%;
     font-size: clamp(14px, 1.15vw, 17px);
-    white-space: nowrap;
     line-height: 1.2;
     transform: translateY(-100%);
     padding-bottom: 6px;
@@ -493,7 +500,6 @@ const notes = [t.notes.scope, t.notes.versions, t.notes.owner, t.notes.after];
       top: auto;
       left: auto;
       width: auto;
-      white-space: normal;
       font-size: 18px;
       transform: none;
       padding: 0 0 0 32px;

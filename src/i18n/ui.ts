@@ -31,6 +31,7 @@ const es: UI = {
     pickOptions: ['Una app', 'Una aplicación web', 'Un sitio'],
     pickSubmit: 'Empezar el proyecto',
     drawingLabel: 'Dibujo técnico del proyecto elegido, con anotaciones',
+    dims: { scroll: 'scroll', fold: 'pliegue' },
     notes: {
       scope: 'alcance acordado por escrito',
       versions: 'cada entrega, una versión que abrís',
@@ -153,6 +154,7 @@ const en = {
     pickOptions: ['An app', 'A web app', 'A website'],
     pickSubmit: 'Start your project',
     drawingLabel: 'Technical drawing of the chosen project, with notes',
+    dims: { scroll: 'scroll', fold: 'fold' },
     notes: {
       scope: 'scope agreed in writing',
       versions: 'every delivery: a version you open',

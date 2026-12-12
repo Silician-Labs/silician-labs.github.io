@@ -8,22 +8,22 @@ const t = useTranslations(getLang(Astro.currentLocale)).services;
 
 <section id="servicios" class="services" aria-labelledby="servicios-title">
   <h2 id="servicios-title" class="section-title">{t.title}</h2>
-  <table class="parts">
-    <thead>
-      <tr>
-        <th scope="col" class="parts__no"><span class="visually-hidden">#</span></th>
-        <th scope="col">{t.columns.item}</th>
-        <th scope="col">{t.columns.description}</th>
-        <th scope="col">{t.columns.stack}</th>
+  <table class="parts" role="table">
+    <thead role="rowgroup">
+      <tr role="row">
+        <th role="columnheader" scope="col" class="parts__no"><span class="visually-hidden">#</span></th>
+        <th role="columnheader" scope="col">{t.columns.item}</th>
+        <th role="columnheader" scope="col">{t.columns.description}</th>
+        <th role="columnheader" scope="col">{t.columns.stack}</th>
       </tr>
     </thead>
-    <tbody>
+    <tbody role="rowgroup">
       {t.items.map((s, i) => (
-        <tr>
-          <td class="parts__no">{String.fromCharCode(65 + i)}</td>
-          <th scope="row">{s.title}</th>
-          <td>{s.description}</td>
-          <td class="parts__stack">{s.stack}</td>
+        <tr role="row">
+          <td role="cell" class="parts__no">{String.fromCharCode(65 + i)}</td>
+          <th role="rowheader" scope="row">{s.title}</th>
+          <td role="cell">{s.description}</td>
+          <td role="cell" class="parts__stack">{s.stack}</td>
         </tr>
       ))}
     </tbody>
@@ -117,8 +117,14 @@ const t = useTranslations(getLang(Astro.currentLocale)).services;
       padding: 48px 20px;
     }
 
+    /* Column names stay available to screen readers. */
     .parts thead {
-      display: none;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
     }
 
     .parts,

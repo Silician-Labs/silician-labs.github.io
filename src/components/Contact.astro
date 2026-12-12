@@ -8,7 +8,7 @@ const t = useTranslations(getLang(Astro.currentLocale)).contact;
 const email = 'hello@silicianlabs.com';
 ---
 
-<section id="contacto" class="contact" aria-labelledby="contacto-title">
+<section id="contacto" class="contact" aria-labelledby="contacto-title" tabindex="-1">
   <div class="contact__intro">
     <h2 id="contacto-title" class="section-title">{t.title}</h2>
     <p>{t.intro}</p>
@@ -32,6 +32,10 @@ const email = 'hello@silicianlabs.com';
     gap: 48px 64px;
     padding: 72px 56px;
     scroll-margin-top: 16px;
+  }
+
+  .contact:focus {
+    outline: none;
   }
 
   .contact__intro {

@@ -1,4 +1,4 @@
-import { useEffect, useState, type SubmitEvent } from 'react';
+import { useEffect, useRef, useState, type SubmitEvent } from 'react';
 import styles from './ContactForm.module.css';
 import type { ContactFormStrings } from '../i18n/ui';
 
@@ -32,6 +32,16 @@ export default function ContactForm({ email, strings: t }: Props) {
 
   // The hero's pick form chooses the need before this island may hydrate.
   const [need, setNeed] = useState(t.needOptions[0]);
+  const nameRef = useRef<HTMLInputElement>(null);
+
+  // The hero asked for focus before the fields were enabled: take it now.
+  useEffect(() => {
+    const w = window as Window & { silicianFocusName?: boolean };
+    if (hydrated && w.silicianFocusName) {
+      w.silicianFocusName = false;
+      nameRef.current?.focus({ preventScroll: true });
+    }
+  }, [hydrated]);
 
   useEffect(() => {
     setHydrated(true);
@@ -89,7 +99,7 @@ export default function ContactForm({ email, strings: t }: Props) {
       <fieldset className={styles.fields} disabled={!hydrated}>
         <label className={styles.field}>
           <span>{t.name}</span>
-          <input name="name" type="text" autoComplete="name" required />
+          <input ref={nameRef} name="name" type="text" autoComplete="name" required />
         </label>
 
         <label className={styles.field}>
