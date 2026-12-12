@@ -12,10 +12,6 @@ const email = 'hello@silicianlabs.com';
   <div class="contact__intro">
     <h2 id="contacto-title" class="section-title">{t.title}</h2>
     <p>{t.intro}</p>
-    <ul class="contact__links">
-      <li><a href={`mailto:${email}`}>{email}</a></li>
-      <li><a href="https://github.com/Silician-Labs">github.com/Silician-Labs</a></li>
-    </ul>
   </div>
   <div class="contact__form">
     <ContactForm client:idle email={email} strings={t.form} />
@@ -48,21 +44,6 @@ const email = 'hello@silicianlabs.com';
     font-size: 20px;
     color: var(--ink-soft);
     max-width: 28em;
-  }
-
-  .contact__links {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 8px;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 22px;
-  }
-
-  .contact__links a {
-    overflow-wrap: anywhere;
   }
 
   .contact__form {
