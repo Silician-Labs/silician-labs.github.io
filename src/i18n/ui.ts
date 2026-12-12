@@ -30,7 +30,7 @@ const es: UI = {
     pickLegend: '¿Qué dibujamos?',
     pickOptions: ['Una app', 'Una aplicación web', 'Un sitio'],
     pickSubmit: 'Empezar el proyecto',
-    drawingLabel: 'Dibujo técnico de una app en un celular, con anotaciones',
+    drawingLabel: 'Dibujo técnico del proyecto elegido, con anotaciones',
     notes: {
       scope: 'alcance acordado por escrito',
       versions: 'cada entrega, una versión que abrís',
@@ -152,7 +152,7 @@ const en = {
     pickLegend: 'What should we draw?',
     pickOptions: ['An app', 'A web app', 'A website'],
     pickSubmit: 'Start your project',
-    drawingLabel: 'Technical drawing of an app on a phone, with notes',
+    drawingLabel: 'Technical drawing of the chosen project, with notes',
     notes: {
       scope: 'scope agreed in writing',
       versions: 'every delivery: a version you open',

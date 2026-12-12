@@ -42,49 +42,145 @@ const notes = [t.notes.scope, t.notes.versions, t.notes.owner, t.notes.after];
           <line x1="0" y1="0" x2="0" y2="8" class="hatch" />
         </pattern>
       </defs>
-      <g class="pen">
-        <!-- phone body, screen and speaker -->
-        <rect class="d1" x="96" y="40" width="248" height="512" rx="40" />
-        <rect class="d2" x="114" y="92" width="212" height="408" rx="6" />
-        <line class="d2" x1="190" y1="64" x2="250" y2="64" />
-        <!-- wireframe of the app on screen -->
-        <rect class="d3" x="130" y="108" width="180" height="28" />
-        <rect class="d3 hatched" x="130" y="152" width="180" height="96" />
-        <line class="d3" x1="130" y1="270" x2="310" y2="270" />
-        <line class="d3" x1="130" y1="292" x2="270" y2="292" />
-        <line class="d3" x1="130" y1="326" x2="310" y2="326" />
-        <line class="d3" x1="130" y1="348" x2="250" y2="348" />
-        <line class="d3" x1="130" y1="382" x2="310" y2="382" />
-        <line class="d3" x1="130" y1="404" x2="230" y2="404" />
-        <rect class="d3 solid" x="130" y="436" width="180" height="40" />
-        <!-- section A-A through the screen, with its cutting-plane arrows -->
-        <path class="d4" d="M66 296 V276 M58 284 66 276 74 284 M374 296 V276 M366 284 374 276 382 284" />
-        <!-- detail callout around the primary button -->
-        <circle class="d4" cx="220" cy="456" r="44" />
-        <!-- centre lines -->
-        <path class="d6" d="M220 20 V572M76 296 H364" />
-        <!-- height dimension -->
-        <line class="d4" x1="52" y1="40" x2="52" y2="552" />
-        <line class="d4" x1="40" y1="40" x2="88" y2="40" />
-        <line class="d4" x1="40" y1="552" x2="88" y2="552" />
-        <path class="d4" d="M46 52 52 40 58 52M46 540 52 552 58 540" />
-        <!-- width dimension -->
-        <line class="d4" x1="96" y1="580" x2="344" y2="580" />
-        <line class="d4" x1="96" y1="560" x2="96" y2="592" />
-        <line class="d4" x1="344" y1="560" x2="344" y2="592" />
-        <path class="d4" d="M108 574 96 580 108 586M332 574 344 580 332 586" />
-        <!-- screen inset dimension -->
-        <line class="d4" x1="114" y1="22" x2="326" y2="22" />
-        <path class="d4" d="M114 14 V30M326 14 V30" />
-        <!-- leader lines to the notes -->
-        <path class="d5" d="M310 122 H372 L392 102 H756" />
-        <path class="d5" d="M310 200 H372 L392 226 H756" />
-        <path class="d5" d="M310 456 H372 L392 352 H756" />
-        <path class="d5" d="M344 520 H372 L392 478 H756" />
+      <g class="view view--app">
+        <g class="pen">
+          <!-- phone body, screen and speaker -->
+          <rect class="d1" x="96" y="40" width="248" height="512" rx="40" />
+          <rect class="d2" x="114" y="92" width="212" height="408" rx="6" />
+          <line class="d2" x1="190" y1="64" x2="250" y2="64" />
+          <!-- wireframe of the app on screen -->
+          <rect class="d3" x="130" y="108" width="180" height="28" />
+          <rect class="d3 hatched" x="130" y="152" width="180" height="96" />
+          <line class="d3" x1="130" y1="270" x2="310" y2="270" />
+          <line class="d3" x1="130" y1="292" x2="270" y2="292" />
+          <line class="d3" x1="130" y1="326" x2="310" y2="326" />
+          <line class="d3" x1="130" y1="348" x2="250" y2="348" />
+          <line class="d3" x1="130" y1="382" x2="310" y2="382" />
+          <line class="d3" x1="130" y1="404" x2="230" y2="404" />
+          <rect class="d3 solid" x="130" y="436" width="180" height="40" />
+          <!-- section A-A through the screen, with its cutting-plane arrows -->
+          <path class="d4" d="M66 296 V276 M58 284 66 276 74 284 M374 296 V276 M366 284 374 276 382 284" />
+          <!-- detail callout around the primary button -->
+          <circle class="d4" cx="220" cy="456" r="44" />
+          <!-- centre lines -->
+          <path class="d6" d="M220 20 V572M76 296 H364" />
+          <!-- height dimension -->
+          <line class="d4" x1="52" y1="40" x2="52" y2="552" />
+          <line class="d4" x1="40" y1="40" x2="88" y2="40" />
+          <line class="d4" x1="40" y1="552" x2="88" y2="552" />
+          <path class="d4" d="M46 52 52 40 58 52M46 540 52 552 58 540" />
+          <!-- width dimension -->
+          <line class="d4" x1="96" y1="580" x2="344" y2="580" />
+          <line class="d4" x1="96" y1="560" x2="96" y2="592" />
+          <line class="d4" x1="344" y1="560" x2="344" y2="592" />
+          <path class="d4" d="M108 574 96 580 108 586M332 574 344 580 332 586" />
+          <!-- screen inset dimension -->
+          <line class="d4" x1="114" y1="22" x2="326" y2="22" />
+          <path class="d4" d="M114 14 V30M326 14 V30" />
+          <!-- leader lines to the notes -->
+          <path class="d5" d="M310 122 H372 L392 102 H756" />
+          <path class="d5" d="M310 200 H372 L392 226 H756" />
+          <path class="d5" d="M310 456 H372 L392 352 H756" />
+          <path class="d5" d="M344 520 H372 L392 478 H756" />
+        </g>
+        <g class="marks">
+          <circle cx="310" cy="122" r="4" /><circle cx="310" cy="200" r="4" />
+          <circle cx="310" cy="456" r="4" /><circle cx="344" cy="520" r="4" />
+        </g>
+        <text class="dim" x="34" y="300" transform="rotate(-90 34 300)">844</text>
+        <text class="dim" x="206" y="604">390</text>
+        <text class="dim" x="206" y="14">358</text>
+        <text class="mark-letter" x="66" y="268">A</text>
+        <text class="mark-letter" x="374" y="268">A</text>
+        <text class="mark-letter" x="160" y="420">B</text>
       </g>
-      <g class="marks">
-        <circle cx="310" cy="122" r="4" /><circle cx="310" cy="200" r="4" />
-        <circle cx="310" cy="456" r="4" /><circle cx="344" cy="520" r="4" />
+      <g class="view view--web">
+        <g class="pen">
+          <!-- browser window -->
+          <rect class="d1" x="24" y="120" width="352" height="300" rx="8" />
+          <line class="d2" x1="24" y1="146" x2="376" y2="146" />
+          <circle class="d2" cx="40" cy="133" r="4" /><circle class="d2" cx="54" cy="133" r="4" /><circle class="d2" cx="68" cy="133" r="4" />
+          <rect class="d2" x="96" y="127" width="200" height="12" rx="6" />
+          <!-- sidebar -->
+          <line class="d2" x1="96" y1="146" x2="96" y2="420" />
+          <line class="d3" x1="38" y1="170" x2="80" y2="170" /><line class="d3" x1="38" y1="190" x2="72" y2="190" />
+          <line class="d3" x1="38" y1="210" x2="80" y2="210" /><line class="d3" x1="38" y1="230" x2="66" y2="230" />
+          <!-- KPI boxes -->
+          <rect class="d3" x="112" y="162" width="76" height="44" /><rect class="d3" x="198" y="162" width="76" height="44" />
+          <rect class="d3 solid" x="284" y="162" width="76" height="44" />
+          <!-- chart -->
+          <rect class="d3" x="112" y="218" width="248" height="104" />
+          <polyline class="d3" points="120,304 156,282 190,292 226,252 262,266 300,236 352,244" />
+          <rect class="d3 hatched" x="120" y="306" width="232" height="10" />
+          <!-- table -->
+          <line class="d3" x1="112" y1="340" x2="360" y2="340" /><line class="d3" x1="112" y1="360" x2="360" y2="360" />
+          <line class="d3" x1="112" y1="380" x2="360" y2="380" /><line class="d3" x1="112" y1="400" x2="360" y2="400" />
+          <line class="d3" x1="200" y1="340" x2="200" y2="400" />
+          <!-- centre line -->
+          <path class="d6" d="M200 104 V436" />
+          <!-- width and height dimensions -->
+          <line class="d4" x1="24" y1="452" x2="376" y2="452" /><path class="d4" d="M24 444 V460M376 444 V460M36 446 24 452 36 458M364 446 376 452 364 458" />
+          <line class="d4" x1="8" y1="120" x2="8" y2="420" /><path class="d4" d="M2 132 8 120 14 132M2 408 8 420 14 408" />
+          <!-- detail callout around the chart -->
+          <circle class="d4" cx="236" cy="270" r="62" />
+          <!-- leader lines to the notes -->
+          <path class="d5" d="M296 133 L392 102 H756" />
+          <path class="d5" d="M360 184 L392 226 H756" />
+          <path class="d5" d="M360 370 L392 352 H756" />
+          <path class="d5" d="M376 412 L392 478 H756" />
+        </g>
+        <g class="marks">
+          <circle cx="296" cy="133" r="4" /><circle cx="360" cy="184" r="4" />
+          <circle cx="360" cy="370" r="4" /><circle cx="376" cy="412" r="4" />
+        </g>
+        <text class="dim" x="184" y="476">1440</text>
+        <text class="dim" x="0" y="282" transform="rotate(-90 0 282)">900</text>
+        <text class="mark-letter" x="180" y="222">B</text>
+      </g>
+      <g class="view view--site">
+        <g class="pen">
+          <!-- browser window, long page -->
+          <rect class="d1" x="56" y="40" width="300" height="512" rx="8" />
+          <line class="d2" x1="56" y1="64" x2="356" y2="64" />
+          <circle class="d2" cx="70" cy="52" r="3.5" /><circle class="d2" cx="82" cy="52" r="3.5" /><circle class="d2" cx="94" cy="52" r="3.5" />
+          <!-- nav -->
+          <line class="d3" x1="72" y1="84" x2="120" y2="84" />
+          <line class="d3" x1="232" y1="84" x2="258" y2="84" /><line class="d3" x1="268" y1="84" x2="294" y2="84" />
+          <rect class="d3 solid" x="304" y="76" width="38" height="16" />
+          <!-- hero block -->
+          <line class="d3" x1="72" y1="124" x2="270" y2="124" /><line class="d3" x1="72" y1="144" x2="238" y2="144" />
+          <line class="d3" x1="72" y1="170" x2="220" y2="170" />
+          <rect class="d3 solid" x="72" y="186" width="80" height="22" />
+          <rect class="d3 hatched" x="72" y="226" width="270" height="88" />
+          <!-- three blocks -->
+          <rect class="d3" x="72" y="332" width="80" height="64" /><rect class="d3" x="167" y="332" width="80" height="64" />
+          <rect class="d3" x="262" y="332" width="80" height="64" />
+          <line class="d3" x1="80" y1="412" x2="140" y2="412" /><line class="d3" x1="175" y1="412" x2="235" y2="412" />
+          <line class="d3" x1="270" y1="412" x2="330" y2="412" />
+          <!-- footer -->
+          <line class="d2" x1="56" y1="500" x2="356" y2="500" />
+          <line class="d3" x1="72" y1="524" x2="160" y2="524" /><line class="d3" x1="250" y1="524" x2="342" y2="524" />
+          <!-- fold line -->
+          <path class="d6" d="M40 318 H372" />
+          <!-- width dimension and scroll arrow -->
+          <line class="d4" x1="56" y1="576" x2="356" y2="576" /><path class="d4" d="M56 568 V584M356 568 V584M68 570 56 576 68 582M344 570 356 576 344 582" />
+          <line class="d4" x1="30" y1="64" x2="30" y2="552" /><path class="d4" d="M24 540 30 552 36 540" />
+          <!-- detail callout around the hero action -->
+          <circle class="d4" cx="112" cy="197" r="30" />
+          <!-- leader lines to the notes -->
+          <path class="d5" d="M342 84 L392 102 H756" />
+          <path class="d5" d="M342 270 L392 226 H756" />
+          <path class="d5" d="M342 364 L392 352 H756" />
+          <path class="d5" d="M356 524 L392 478 H756" />
+        </g>
+        <g class="marks">
+          <circle cx="342" cy="84" r="4" /><circle cx="342" cy="270" r="4" />
+          <circle cx="342" cy="364" r="4" /><circle cx="356" cy="524" r="4" />
+        </g>
+        <text class="dim" x="188" y="600">1440</text>
+        <text class="dim" x="22" y="320" transform="rotate(-90 22 320)">scroll</text>
+        <text class="mark-letter" x="112" y="160">B</text>
+        <text class="dim" x="300" y="312">fold</text>
       </g>
       <g class="tags">
         <circle cx="410" cy="88" r="13" /><text x="410" y="93">1</text>
@@ -92,12 +188,6 @@ const notes = [t.notes.scope, t.notes.versions, t.notes.owner, t.notes.after];
         <circle cx="410" cy="338" r="13" /><text x="410" y="343">3</text>
         <circle cx="410" cy="464" r="13" /><text x="410" y="469">4</text>
       </g>
-      <text class="dim" x="34" y="300" transform="rotate(-90 34 300)">844</text>
-      <text class="dim" x="206" y="604">390</text>
-      <text class="dim" x="206" y="14">358</text>
-      <text class="mark-letter" x="66" y="268">A</text>
-      <text class="mark-letter" x="374" y="268">A</text>
-      <text class="mark-letter" x="160" y="420">B</text>
     </svg>
     <ol class="drawing__notes">
       {notes.map((n) => (
@@ -179,6 +269,7 @@ const notes = [t.notes.scope, t.notes.versions, t.notes.owner, t.notes.after];
   }
 
   .pick__option {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 10px;
@@ -190,9 +281,12 @@ const notes = [t.notes.scope, t.notes.versions, t.notes.owner, t.notes.after];
 
   .pick__option input {
     position: absolute;
+    left: 0;
+    top: 50%;
     opacity: 0;
     width: 1px;
     height: 1px;
+    margin: 0;
   }
 
   .pick__box {
@@ -274,6 +368,22 @@ const notes = [t.notes.scope, t.notes.versions, t.notes.owner, t.notes.after];
     fill: var(--pen-ink);
     text-anchor: middle;
     animation: appear 0.4s ease-out 1.1s backwards;
+  }
+
+  /* One drawing per pick: the checked radio shows its view, and showing it replays the draw-on. */
+  .view--web,
+  .view--site {
+    display: none;
+  }
+
+  .hero:has(input[name='need'][value='1']:checked) .view--app,
+  .hero:has(input[name='need'][value='2']:checked) .view--app {
+    display: none;
+  }
+
+  .hero:has(input[name='need'][value='1']:checked) .view--web,
+  .hero:has(input[name='need'][value='2']:checked) .view--site {
+    display: inline;
   }
 
   .marks circle {
