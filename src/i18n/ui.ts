@@ -99,12 +99,14 @@ const es: UI = {
     title: '¿Tenés un proyecto en mente?',
     intro:
       'Contanos qué necesitás (una app, una web o una página) y te mandamos una propuesta con alcance, plazos y presupuesto.',
+    takeover:
+      '¿Ya tenés algo empezado? También tomamos apps y sitios en curso: revisamos el código, te decimos en qué estado está y seguimos desde ahí.',
     noscriptBefore: 'El formulario necesita JavaScript. Escribinos a',
     form: {
       name: 'Nombre (obligatorio)',
       email: 'Email (obligatorio)',
       need: '¿Qué necesitás?',
-      needOptions: ['App móvil', 'Aplicación web', 'Sitio o landing', 'Todavía no sé'],
+      needOptions: ['App móvil', 'Aplicación web', 'Sitio o landing', 'Continuar un proyecto existente', 'Todavía no sé'],
       message: 'Contanos el proyecto (obligatorio)',
       submit: 'Enviar',
       sending: 'Enviando…',
@@ -219,12 +221,14 @@ const en = {
     title: 'Have a project in mind?',
     intro:
       'Tell us what you need (an app, a web application or a website) and we will send you a proposal with scope, timeline and budget.',
+    takeover:
+      'Already have something started? We also take over existing apps and sites: we review the code, tell you what state it is in, and pick it up from there.',
     noscriptBefore: 'The form needs JavaScript. Email us at',
     form: {
       name: 'Name (required)',
       email: 'Email (required)',
       need: 'What do you need?',
-      needOptions: ['Mobile app', 'Web application', 'Website or landing page', 'Not sure yet'],
+      needOptions: ['Mobile app', 'Web application', 'Website or landing page', 'Continue an existing project', 'Not sure yet'],
       message: 'Tell us about the project (required)',
       submit: 'Send',
       sending: 'Sending…',
