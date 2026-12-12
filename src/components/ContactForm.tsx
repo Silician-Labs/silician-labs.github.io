@@ -11,6 +11,13 @@ interface Props {
   strings: ContactFormStrings;
 }
 
+/** Need chosen in the hero (window.silicianNeed), or the first option. */
+function pickedNeed(options: string[]): string {
+  if (typeof window === 'undefined') return options[0];
+  const index = (window as Window & { silicianNeed?: number }).silicianNeed;
+  return (index !== undefined && options[index]) || options[0];
+}
+
 const ACCESS_KEY = import.meta.env.PUBLIC_WEB3FORMS_KEY as string | undefined;
 
 /**
@@ -23,9 +30,19 @@ export default function ContactForm({ email, strings: t }: Props) {
   // never fall back to a native request that would put the message in the URL.
   const [hydrated, setHydrated] = useState(false);
 
+  // The hero's pick form chooses the need before this island may hydrate.
+  const [need, setNeed] = useState(t.needOptions[0]);
+
   useEffect(() => {
     setHydrated(true);
-  }, []);
+    setNeed(pickedNeed(t.needOptions));
+    const onPick = (event: Event) => {
+      const index = Number((event as CustomEvent<number>).detail);
+      setNeed(t.needOptions[index] ?? t.needOptions[0]);
+    };
+    window.addEventListener('silician:need', onPick);
+    return () => window.removeEventListener('silician:need', onPick);
+  }, [t.needOptions]);
 
   const mailto = <a href={`mailto:${email}`}>{email}</a>;
 
@@ -52,6 +69,7 @@ export default function ContactForm({ email, strings: t }: Props) {
       const json = await res.json();
       if (json.success) {
         form.reset();
+        setNeed(t.needOptions[0]);
         setStatus('ok');
       } else {
         setStatus('error');
@@ -81,7 +99,7 @@ export default function ContactForm({ email, strings: t }: Props) {
 
         <label className={styles.field}>
           <span>{t.need}</span>
-          <select name="tipo" defaultValue={t.needOptions[0]}>
+          <select name="tipo" value={need} onChange={(e) => setNeed(e.target.value)}>
             {t.needOptions.map((option) => (
               <option key={option}>{option}</option>
             ))}
@@ -108,7 +126,7 @@ export default function ContactForm({ email, strings: t }: Props) {
         </button>
       </fieldset>
 
-      <p className={styles.status} role="status" aria-live="polite">
+      <p className={styles.status} data-status={status} role="status" aria-live="polite">
         {status === 'ok' && t.ok}
         {status === 'error' && (
           <>

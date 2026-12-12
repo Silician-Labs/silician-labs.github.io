@@ -23,24 +23,21 @@ const switcher = (Object.keys(languages) as Lang[]).map((l) => ({
 ---
 
 <header>
-  <div class="titlebar stripes">
-    <span class="titlebar__btn" aria-hidden="true"></span>
-    <p class="titlebar__label">
-      Silician Labs<span class="titlebar__extra"> — {t.tagline}</span>
-    </p>
-    <span class="titlebar__btn" aria-hidden="true"></span>
-  </div>
-
   <nav aria-label={t.navLabel} data-nav>
+    <a class="brand" href={home}>
+      <span class="brand__name">Silician Labs</span>
+      <span class="brand__sub">{t.tagline}</span>
+    </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" hidden>
       <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
-      <span class="menu-toggle__label">{t.menu}</span>
+      <span>{t.menu}</span>
     </button>
     <ul id="nav-links">
       {links.map((l) => (
         <li><a href={l.href}>{l.label}</a></li>
       ))}
     </ul>
+    <p class="clients hand">{t.badge}</p>
     <ul class="lang" aria-label={t.languageLabel}>
       {switcher.map((s) => (
         <li>
@@ -56,7 +53,6 @@ const switcher = (Object.keys(languages) as Lang[]).map((l) => ({
         </li>
       ))}
     </ul>
-    <span class="badge">{t.badge}</span>
   </nav>
 </header>
 
@@ -92,133 +88,141 @@ const switcher = (Object.keys(languages) as Lang[]).map((l) => ({
 </script>
 
 <style>
-  .titlebar {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 8px 10px;
-    background-color: var(--accent);
-    border-bottom: var(--border);
-  }
-
-  .titlebar__btn {
-    width: 18px;
-    height: 18px;
-    border: var(--border);
-    background: var(--paper);
-    flex-shrink: 0;
-  }
-
-  .titlebar__label {
-    flex: 1;
-    justify-self: center;
-    margin: 0 auto;
-    max-width: max-content;
-    background: var(--paper);
-    border: var(--border);
-    padding: 2px 14px;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 15px;
-    text-align: center;
-  }
-
+  /* Sheet header block: one ruled row of cells across the top of the drawing. */
   nav {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    align-items: stretch;
+    border-bottom: var(--line);
+    background: var(--paper);
+  }
+
+  nav > * {
+    border-right: var(--line);
+  }
+
+  nav > :last-child {
+    border-right: 0;
+  }
+
+  .brand {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 28px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
     padding: 12px 24px;
-    border-bottom: var(--border);
-    font-size: 15px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .brand__name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+
+  .brand__sub {
+    font-size: 14px;
+    color: var(--ink-soft);
   }
 
   ul {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0 28px;
     list-style: none;
     margin: 0;
     padding: 0;
   }
 
+  #nav-links {
+    align-items: center;
+    gap: 0 28px;
+    padding: 0 24px;
+  }
+
   nav a {
-    display: inline-block;
-    padding: 10px 0;
     color: var(--ink);
     text-decoration: none;
   }
 
-  nav a:hover {
+  #nav-links a {
+    display: inline-block;
+    padding: 12px 0;
+    font-weight: 500;
+    font-size: 17px;
+  }
+
+  #nav-links a:hover,
+  .lang a:hover {
+    color: var(--pen-ink);
     text-decoration: underline;
     text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
+  }
+
+  .clients {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0 24px;
+    font-size: 17px;
   }
 
   .lang {
-    margin-left: auto;
-    gap: 0;
-    font-family: var(--font-mono);
-    font-size: 14px;
+    align-items: center;
+    padding: 0 20px;
+    font-family: var(--font-display);
     font-weight: 700;
+    font-size: 17px;
   }
 
   .lang li + li::before {
-    content: '|';
-    padding: 0 8px;
+    content: '/';
+    padding: 0 6px;
+    color: var(--ink-soft);
   }
 
   .lang a {
-    padding: 10px 2px;
+    display: inline-block;
+    padding: 12px 2px;
   }
 
   .lang a[aria-current='true'] {
+    color: var(--pen-ink);
     text-decoration: underline;
     text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
-  }
-
-  .badge {
-    border: var(--border);
-    padding: 4px 10px;
-    font-size: 13px;
-    background: var(--white);
   }
 
   .menu-toggle {
     display: none;
     align-items: center;
     gap: 10px;
-    padding: 8px 12px;
-    border: var(--border);
-    background: var(--white);
-    box-shadow: var(--shadow-sm);
+    margin: 0;
+    padding: 0 16px;
+    border: 0;
+    border-right: var(--line);
+    background: transparent;
     color: var(--ink);
-    font-family: var(--font-mono);
-    font-size: 14px;
+    font-family: var(--font-display);
     font-weight: 700;
+    font-size: 17px;
     cursor: pointer;
-  }
-
-  .menu-toggle:active {
-    transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 var(--ink);
   }
 
   .menu-toggle__icon {
     display: grid;
-    gap: 3px;
-    width: 18px;
+    gap: 4px;
+    width: 20px;
   }
 
   .menu-toggle__icon span {
     height: 2px;
-    background: var(--ink);
-    transition: transform 0.15s ease, opacity 0.15s ease;
+    background: var(--pen);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
   }
 
   [data-open] .menu-toggle__icon span:nth-child(1) {
-    transform: translateY(5px) rotate(45deg);
+    transform: translateY(6px) rotate(45deg);
   }
 
   [data-open] .menu-toggle__icon span:nth-child(2) {
@@ -226,48 +230,81 @@ const switcher = (Object.keys(languages) as Lang[]).map((l) => ({
   }
 
   [data-open] .menu-toggle__icon span:nth-child(3) {
-    transform: translateY(-5px) rotate(-45deg);
+    transform: translateY(-6px) rotate(-45deg);
   }
 
-  @media (max-width: 640px) {
-    .badge,
-    .titlebar__extra {
+  @media (max-width: 1100px) {
+    .clients {
       display: none;
     }
 
     nav {
-      padding: 12px 16px;
+      grid-template-columns: auto 1fr auto;
+    }
+  }
+
+  @media (max-width: 720px) {
+    nav {
+      grid-template-columns: 1fr auto auto;
+    }
+
+    .brand {
+      padding: 10px 16px;
+    }
+
+    .brand__sub {
+      display: none;
     }
 
     nav[data-enhanced] .menu-toggle:not([hidden]) {
       display: inline-flex;
     }
 
-    /* The language switcher stays on the toggle row; the links drop below it. */
     .lang {
-      order: 1;
+      padding: 0 12px;
+    }
+
+    /* Links drop below the header row and open from the toggle. */
+    #nav-links {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 0;
+      border-top: var(--line);
+      border-right: 0;
     }
 
     nav[data-enhanced] #nav-links {
-      order: 2;
       display: none;
-      flex-basis: 100%;
-      flex-direction: column;
-      margin-top: 8px;
-      border-top: var(--border);
     }
 
     nav[data-enhanced][data-open] #nav-links {
       display: flex;
     }
 
-    nav[data-enhanced] #nav-links li + li {
-      border-top: 1px dashed var(--ink);
+    #nav-links li + li {
+      border-top: 1px solid var(--grid-major);
     }
 
-    nav[data-enhanced] #nav-links a {
+    #nav-links a {
       display: block;
-      padding: 14px 4px;
+      padding: 14px 16px;
+    }
+
+    nav:not([data-enhanced]) #nav-links {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0 20px;
+      padding: 0 16px;
+    }
+
+    nav:not([data-enhanced]) #nav-links li + li {
+      border-top: 0;
+    }
+
+    nav:not([data-enhanced]) #nav-links a {
+      padding: 12px 0;
     }
   }
 

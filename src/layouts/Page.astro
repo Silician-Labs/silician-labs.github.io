@@ -1,6 +1,7 @@
 ---
 /**
- * Page frame shared by every page: retro "screen" window with header, main and footer.
+ * Page frame shared by every page: one engineering-pad sheet with a drawing border,
+ * the header block on top, the content and the title block (footer) at the bottom.
  * The language comes from the page route (Astro.currentLocale).
  */
 import Base from './Base.astro';
@@ -19,14 +20,12 @@ const t = useTranslations(getLang(Astro.currentLocale));
 
 <Base title={Astro.props.title} description={Astro.props.description}>
   <a class="skip-link" href="#main">{t.skipLink}</a>
-  <div class="desktop">
-    <div class="screen">
-      <Header />
-      <main id="main" class="content dots" tabindex="-1">
-        <slot />
-      </main>
-      <Footer />
-    </div>
+  <div class="sheet">
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
   </div>
 </Base>
 
@@ -39,7 +38,7 @@ const t = useTranslations(getLang(Astro.currentLocale));
     padding: 8px 12px;
     background: var(--paper);
     color: var(--ink);
-    border: var(--border);
+    border: var(--pen-line);
   }
 
   .skip-link:focus {
@@ -50,29 +49,18 @@ const t = useTranslations(getLang(Astro.currentLocale));
     outline: none;
   }
 
-  .desktop {
-    min-height: 100vh;
-    padding: 40px 24px;
+  /* Drawing border: the sheet sits inset on the pad, ruled on all four sides. */
+  .sheet {
+    max-width: 1280px;
+    margin: 32px auto;
+    border: var(--line);
+    background: color-mix(in srgb, var(--paper) 55%, transparent);
   }
 
-  .screen {
-    max-width: 1240px;
-    margin: 0 auto;
-    background: var(--paper);
-    border: var(--border);
-    box-shadow: 8px 8px 0 var(--ink);
-  }
-
-  .content {
-    padding: 40px 32px 48px;
-    display: flex;
-    flex-direction: column;
-    gap: 48px;
-  }
-
-  @media (max-width: 640px) {
-    .desktop { padding: 0; }
-    .screen { border: 0; box-shadow: none; }
-    .content { padding: 24px 16px 32px; gap: 36px; }
+  @media (max-width: 720px) {
+    .sheet {
+      margin: 0;
+      border-width: 0;
+    }
   }
 </style>

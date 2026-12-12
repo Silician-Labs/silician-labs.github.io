@@ -21,19 +21,59 @@ const version = `v${parts.day}.${parts.month}.${parts.year}`;
 ---
 
 <footer>
-  <span>SILICIAN LABS // {t.location} // © {year}</span>
-  <span>{t.status} ▪ {version}</span>
+  <dl class="block">
+    <div><dt>{t.drawnBy}</dt><dd>Silician Labs, {t.location}</dd></div>
+    <div><dt>{t.contact}</dt><dd><a href="mailto:hello@silicianlabs.com">hello@silicianlabs.com</a></dd></div>
+    <div><dt>{t.revision}</dt><dd>{version}</dd></div>
+    <div><dt>{t.sheet}</dt><dd>© {year}</dd></div>
+  </dl>
 </footer>
 
 <style>
-  footer {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 8px 24px;
-    padding: 10px 16px;
-    border-top: var(--border);
+  /* Title block: the ruled cells at the foot of the drawing. */
+  .block {
+    display: grid;
+    grid-template-columns: 2fr 2fr 1fr 1fr;
+    margin: 0;
+    border-top: var(--line);
+    background: var(--paper);
+  }
+
+  .block > div {
+    padding: 14px 24px;
+    border-right: var(--line);
+  }
+
+  .block > div:last-child {
+    border-right: 0;
+  }
+
+  dt {
     font-size: 13px;
-    background: var(--panel);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+  }
+
+  dd {
+    margin: 2px 0 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+  }
+
+  @media (max-width: 720px) {
+    .block {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .block > div {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--grid-major);
+    }
+
+    .block > div:nth-child(2n) {
+      border-right: 0;
+    }
   }
 </style>
