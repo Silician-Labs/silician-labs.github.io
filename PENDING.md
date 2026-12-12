@@ -44,8 +44,21 @@ Lo que falta para que la web de Silician Labs esté completa. Marcar cada ítem 
 - [ ] **Formulario sin React.** Reemplazar la isla de React por un formulario de Astro con un
       `<script>` que haga el mismo `fetch`. Ahorra unos 55 KB de JavaScript.
 
-## Más adelante
+## Dominio propio: `silicianlabs.com`
 
-- [ ] **Dominio propio.** Comprarlo, configurarlo en GitHub Pages (Settings > Pages > Custom
-      domain), actualizar `site` en `astro.config.mjs`, el `Sitemap` de `public/robots.txt` y
-      las URLs cargadas en las tiendas.
+Decidido: se compra en Porkbun ($11.81/año, renueva al mismo precio, privacidad WHOIS gratis).
+Solo el dominio: sin el pack con `.net`, sin hosting y sin email pago.
+
+- [ ] **Comprar `silicianlabs.com` en Porkbun** con renovación automática activada.
+- [ ] **DNS para GitHub Pages** en Porkbun: cuatro registros `A` del dominio raíz a
+      `185.199.108.153`, `185.199.109.153`, `185.199.110.153` y `185.199.111.153`, y un `CNAME`
+      de `www` a `silician-labs.github.io`.
+- [ ] **Verificar el dominio en la org** Silician-Labs (Organization settings > Pages > Add a
+      domain), con el registro `TXT` que indica GitHub.
+- [ ] **Configurar el dominio en el repo** (Settings > Pages > Custom domain) y activar
+      "Enforce HTTPS" cuando aparezca (puede tardar hasta 24 horas).
+- [ ] **Actualizar el sitio:** `site` en `astro.config.mjs` y el `Sitemap` de `public/robots.txt`.
+- [ ] **Reenvío de email** en Porkbun: `hola@silicianlabs.com` y `soporte@silicianlabs.com` →
+      `silicianlabs@gmail.com`. Es solo para recibir: las respuestas se mandan desde
+      `silicianlabs@gmail.com`.
+- [ ] **Actualizar las URLs cargadas en las tiendas** (privacy policy y soporte de cada app).
