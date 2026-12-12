@@ -104,6 +104,6 @@ Ver [PENDING.md](PENDING.md).
 
 ## Deploy
 
-Se publica en GitHub Pages, en https://silician-labs.github.io, con el workflow
+Se publica en GitHub Pages, en https://silicianlabs.com (dominio propio; https://silician-labs.github.io redirige ahí), con el workflow
 `.github/workflows/deploy.yml` (acción oficial `withastro/action`). Cada push a `main`
 compila y despliega el sitio. En Settings > Pages, la fuente tiene que ser **GitHub Actions**.

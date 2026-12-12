@@ -4,7 +4,7 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://silician-labs.github.io',
+  site: 'https://silicianlabs.com',
   // English is the default language (no URL prefix); Spanish lives under /es/.
   // Keep in sync with src/i18n/index.ts.
   i18n: {

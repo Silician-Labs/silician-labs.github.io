@@ -5,7 +5,7 @@ Lo que falta para que la web de Silician Labs esté completa. Marcar cada ítem 
 ## Antes de publicar la primera app
 
 - [x] **Política de privacidad de Commander Finder.** `src/pages/apps/commander-finder/privacy.astro`
-      (inglés, https://silician-labs.github.io/apps/commander-finder/privacy/) y su versión en
+      (inglés, https://silicianlabs.com/apps/commander-finder/privacy/) y su versión en
       español en `src/pages/es/apps/commander-finder/privacy.astro`.
 - [ ] **Página de soporte de Commander Finder.** App Store Connect pide una URL de soporte.
       Crear `src/pages/apps/commander-finder/support.astro` y su versión en
@@ -49,15 +49,15 @@ Lo que falta para que la web de Silician Labs esté completa. Marcar cada ítem 
 Decidido: se compra en Porkbun ($11.81/año, renueva al mismo precio, privacidad WHOIS gratis).
 Solo el dominio: sin el pack con `.net`, sin hosting y sin email pago.
 
-- [ ] **Comprar `silicianlabs.com` en Porkbun** con renovación automática activada.
-- [ ] **DNS para GitHub Pages** en Porkbun: cuatro registros `A` del dominio raíz a
+- [x] **Comprar `silicianlabs.com` en Porkbun** con renovación automática activada.
+- [x] **DNS para GitHub Pages** en Porkbun: cuatro registros `A` del dominio raíz a
       `185.199.108.153`, `185.199.109.153`, `185.199.110.153` y `185.199.111.153`, y un `CNAME`
       de `www` a `silician-labs.github.io`.
-- [ ] **Verificar el dominio en la org** Silician-Labs (Organization settings > Pages > Add a
+- [x] **Verificar el dominio en la org** Silician-Labs (Organization settings > Pages > Add a
       domain), con el registro `TXT` que indica GitHub.
 - [ ] **Configurar el dominio en el repo** (Settings > Pages > Custom domain) y activar
       "Enforce HTTPS" cuando aparezca (puede tardar hasta 24 horas).
-- [ ] **Actualizar el sitio:** `site` en `astro.config.mjs` y el `Sitemap` de `public/robots.txt`.
+- [x] **Actualizar el sitio:** `site` en `astro.config.mjs` y el `Sitemap` de `public/robots.txt`.
 - [ ] **Reenvío de email** en Porkbun: `hola@silicianlabs.com` y `soporte@silicianlabs.com` →
       `silicianlabs@gmail.com`. Es solo para recibir: las respuestas se mandan desde
       `silicianlabs@gmail.com`.
