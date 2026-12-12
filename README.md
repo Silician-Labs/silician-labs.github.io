@@ -98,6 +98,13 @@ Si falta un campo o tiene un valor inválido, el build falla con un error claro 
 3. En GitHub, cargá la misma clave como variable del repositorio `PUBLIC_WEB3FORMS_KEY`
    (Settings > Secrets and variables > Actions > Variables). El workflow de deploy la lee de ahí.
 
+## Diseño
+
+El sistema visual ("engineering pad": papel cuadriculado, dibujo técnico en birome azul) está
+documentado en [DESIGN.md](DESIGN.md), y lo que el producto es y para quién, en
+[PRODUCT.md](PRODUCT.md). Se trabajó con [Impeccable](https://github.com/pbakaus/impeccable),
+instalado en `.claude/skills/impeccable/`. El azul `#007fff` es fijo.
+
 ## Pendientes
 
 Ver [PENDING.md](PENDING.md).

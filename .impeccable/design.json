@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T00:00:00Z",
+  "title": "Design System: Silician Labs",
+  "extensions": {
+    "colorMeta": {
+      "pen": { "role": "primary", "displayName": "Blue Pen", "canonical": "#007fff", "tonalRamp": ["#00182f", "#003366", "#004c99", "#0066cc", "#007fff", "#4da3ff", "#99c9ff", "#e3efff"] },
+      "pen-ink": { "role": "primary", "displayName": "Pen Ink", "canonical": "#0055b3", "tonalRamp": ["#001a36", "#002b5a", "#003d80", "#0055b3", "#2f78c8", "#6a9fdc", "#a9c6ec", "#e3efff"] },
+      "pen-wash": { "role": "primary", "displayName": "Pen Wash", "canonical": "#e3efff", "tonalRamp": ["#1b2a3f", "#3a5478", "#6b8cb8", "#9db9dd", "#c4d8f2", "#e3efff", "#f0f6ff", "#fbfdff"] },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#fbfdff", "tonalRamp": ["#10151c", "#3a4350", "#6a7482", "#9aa4b2", "#c8d0da", "#e6ebf1", "#f4f7fb", "#fbfdff"] },
+      "grid-minor": { "role": "neutral", "displayName": "Grid Minor", "canonical": "#e2edfb", "tonalRamp": ["#1a2738", "#3d5675", "#6f8fb5", "#9fb9d8", "#c3d6ec", "#d6e5f6", "#e2edfb", "#f2f7fd"] },
+      "grid-major": { "role": "neutral", "displayName": "Grid Major", "canonical": "#aecdf4", "tonalRamp": ["#14233a", "#2f4f7a", "#4f7db8", "#7aa5d9", "#aecdf4", "#c8defa", "#e0eefc", "#f2f8ff"] },
+      "ink": { "role": "neutral", "displayName": "Navy Ink", "canonical": "#0b1d3a", "tonalRamp": ["#0b1d3a", "#1d3050", "#324565", "#4c5f7d", "#6f7f98", "#98a4b6", "#c4ccd8", "#eef1f5"] },
+      "ink-soft": { "role": "neutral", "displayName": "Soft Ink", "canonical": "#3d4f6b", "tonalRamp": ["#0b1d3a", "#1f3250", "#3d4f6b", "#5a6c86", "#7a8aa1", "#9eabbe", "#c6cfdb", "#eef1f5"] },
+      "error": { "role": "error", "displayName": "Error Red", "canonical": "#b42318", "tonalRamp": ["#3a0a05", "#6a140c", "#8f1c11", "#b42318", "#d1483c", "#e57f75", "#f3b6b0", "#fceeed"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headline only." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles, set like sheet titles." },
+      "title": { "displayName": "Title", "purpose": "Parts-list row names and buttons." },
+      "body": { "displayName": "Body", "purpose": "Running text." },
+      "label": { "displayName": "Label", "purpose": "Table headers and small captions." },
+      "annotation": { "displayName": "Annotation", "purpose": "Handwritten notes and the form success line." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Button, input and tick-box transitions." },
+      { "name": "duration-control", "value": "160ms", "purpose": "Color and background changes on controls." },
+      { "name": "duration-tick", "value": "180ms", "purpose": "Tick-box dot scale-in." }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "1100px" },
+      { "name": "phone", "value": "720px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Ruled box with a blue pen outline; secondary actions.",
+      "html": "<button class=\"ds-btn\">See our work</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.01em; padding: 14px 22px; border: 2px solid #007fff; background: #fbfdff; color: #0055b3; cursor: pointer; transition: background-color 160ms cubic-bezier(0.16,1,0.3,1), color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-btn:hover { background: #e3efff; color: #0b1d3a; } .ds-btn:focus-visible { outline: 3px solid #007fff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Blue-filled primary action; inverts to navy on hover.",
+      "html": "<button class=\"ds-btn-primary\">Start a project</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 20px; padding: 14px 22px; border: 2px solid #007fff; background: #007fff; color: #fff; cursor: pointer; transition: background-color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary:hover { background: #0b1d3a; border-color: #0b1d3a; } .ds-btn-primary:focus-visible { outline: 3px solid #007fff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Square white input with a blue pen bottom edge.",
+      "html": "<label class=\"ds-field\">Name<input type=\"text\" value=\"Ada\"></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; font: 600 16px Barlow, Arial, sans-serif; color: #0b1d3a; } .ds-field input { font: 400 18px Barlow, Arial, sans-serif; padding: 12px 14px; border: 1.5px solid #aecdf4; border-bottom: 2px solid #007fff; background: #fff; color: #0b1d3a; border-radius: 0; } .ds-field input:hover { border-color: #007fff; } .ds-field input:focus-visible { outline: 3px solid #007fff; outline-offset: 1px; }"
+    },
+    {
+      "name": "Tick-box Option",
+      "kind": "custom",
+      "refersTo": "button",
+      "description": "Circular pen tick-box used by the project picker.",
+      "html": "<span class=\"ds-pick\"><span class=\"ds-box\"><span class=\"ds-dot\"></span></span>Web app</span>",
+      "css": ".ds-pick { display: inline-flex; align-items: center; gap: 10px; font: 700 21px 'Barlow Semi Condensed', 'Arial Narrow', sans-serif; color: #0b1d3a; } .ds-box { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #007fff; background: #fbfdff; display: grid; place-items: center; } .ds-dot { width: 12px; height: 12px; border-radius: 50%; background: #007fff; }"
+    },
+    {
+      "name": "Parts List",
+      "kind": "custom",
+      "refersTo": "parts-cell",
+      "description": "Numbered services table with a wash header row.",
+      "html": "<table class=\"ds-parts\"><thead><tr><th>No.</th><th>Part</th><th>Description</th></tr></thead><tbody><tr><td class=\"ds-no\">01</td><th>Mobile app</th><td>iOS and Android, built once.</td></tr></tbody></table>",
+      "css": ".ds-parts { width: 100%; border-collapse: collapse; background: #fbfdff; border: 1.5px solid #0b1d3a; font-family: Barlow, Arial, sans-serif; } .ds-parts th, .ds-parts td { padding: 20px 24px; text-align: left; border-bottom: 1.5px solid #0b1d3a; } .ds-parts tr > * + * { border-left: 1px solid #aecdf4; } .ds-parts thead th { padding: 10px 24px; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; color: #3d4f6b; background: #e3efff; } .ds-parts tbody th { font: 800 30px/1 'Barlow Semi Condensed', 'Arial Narrow', sans-serif; color: #0b1d3a; } .ds-parts td { font-size: 18px; color: #3d4f6b; } .ds-no { font: 800 22px 'Barlow Semi Condensed', sans-serif; color: #0055b3 !important; text-align: center !important; } .ds-parts tbody tr:last-child > * { border-bottom: 0; }"
+    },
+    {
+      "name": "Annotation",
+      "kind": "custom",
+      "refersTo": "parts-header",
+      "description": "Handwritten blue note tied to the drawing.",
+      "html": "<span class=\"ds-hand\">checked, ships in 6 weeks</span>",
+      "css": ".ds-hand { font-family: 'Architects Daughter', Barlow, Arial, sans-serif; font-size: 18px; color: #0055b3; letter-spacing: 0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Engineering Pad",
+    "overview": "The studio's offer is shown as a sheet of quadrille paper: the client's app is drawn, measured and checked off in blue technical pen, set in navy ink. Nothing floats and nothing glows. The page is a flat sheet with a ruled frame, a header block and sections separated by 1.5px navy rules. It refuses the category default of headline, phone mockup and three service cards.\n\nThe mood is precise, calm and hand-checked. The blue #007fff is the brand's pinned color and does the pen's work: linework, fills and the primary action. Navy carries all set text and the frame. A single-stroke handwritten face is reserved for short annotations, as if a person had marked up the drawing.",
+    "keyCharacteristics": [
+      "Quadrille paper ground: 8px minor grid, 40px major grid, always visible behind content.",
+      "Blue pen linework (2px) for emphasis and action; navy rules (1.5px) for structure.",
+      "Condensed grotesque display over a plain humanist body, with a handwritten annotation voice.",
+      "Square corners everywhere; the only round shape is the circular tick-box.",
+      "Depth comes from sheets overlapping and ruled frames, never from shadows."
+    ],
+    "rules": [
+      { "name": "The One Pen Rule", "body": "Blue appears as linework, fill or action, never as decoration; text in blue on paper uses Pen Ink, not Blue Pen.", "section": "colors" },
+      { "name": "The Ground Rule", "body": "Content sits on the visible grid or on Paper-filled boxes with a ruled border; no tinted gradients, no glass.", "section": "colors" },
+      { "name": "The Hand Is Quiet Rule", "body": "The handwritten face labels and annotates; it never sets headings or paragraphs.", "section": "typography" },
+      { "name": "The Flat Sheet Rule", "body": "If a surface needs to feel raised, add a rule or a fill step; never a box-shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep #007fff as the pinned brand blue and use #0055b3 for any blue text under 24px.",
+      "Do build every spacing from the 8px unit and keep corners at 0 radius.",
+      "Do separate sections with the 1.5px navy rule and emphasize with the 2px blue pen line.",
+      "Do keep the quadrille visible behind content; box dense content on Paper with a ruled border.",
+      "Do set headings in Barlow Semi Condensed 800 and keep the handwritten face to short annotations.",
+      "Do honor prefers-reduced-motion: transitions stay at or under 180ms and drop to none."
+    ],
+    "donts": [
+      "Don't add box-shadow, gradients, blur or glass; depth is rules and overlap.",
+      "Don't round corners, except the circular tick-box.",
+      "Don't use blue as text on paper below AA; use Pen Ink.",
+      "Don't set body copy or headings in the handwritten face.",
+      "Don't return to the default headline-phone-three-cards layout."
+    ]
+  }
+}

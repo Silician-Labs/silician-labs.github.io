@@ -36,7 +36,7 @@
   padding: 12px 14px;
   border: 1.5px solid var(--grid-major);
   border-bottom: 2px solid var(--pen);
-  background: #fff;
+  background: var(--on-pen);
   color: var(--ink);
   border-radius: 0;
   transition: border-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -57,7 +57,7 @@
 
 .field input:user-invalid,
 .field textarea:user-invalid {
-  border-color: #b42318;
+  border-color: var(--error);
 }
 
 .field textarea {
@@ -87,5 +87,5 @@
 }
 
 .status[data-status='error'] {
-  color: #b42318;
+  color: var(--error);
 }

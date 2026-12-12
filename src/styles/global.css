@@ -14,6 +14,8 @@
   --pen: #007fff;            /* blue pen: linework, fills, primary action */
   --pen-ink: #0055b3;        /* blue for small text on paper (AA) */
   --pen-wash: #e3efff;       /* light blue wash for filled areas */
+  --on-pen: #ffffff;         /* text on pen blue and ink fills */
+  --error: #b42318;          /* invalid fields and send errors */
 
   /* Paper */
   --paper: #fbfdff;          /* sheet ground */
@@ -62,7 +64,7 @@ body {
 
 ::selection {
   background: var(--pen);
-  color: #fff;
+  color: var(--on-pen);
 }
 
 h1,
@@ -133,13 +135,13 @@ a:hover {
 
 .btn--primary {
   background: var(--pen);
-  color: #fff;
+  color: var(--on-pen);
 }
 
 .btn--primary:hover {
   background: var(--ink);
   border-color: var(--ink);
-  color: #fff;
+  color: var(--on-pen);
 }
 
 .btn:disabled {
