@@ -7,9 +7,16 @@ Lo que falta para que la web de Silician Labs esté completa. Marcar cada ítem 
 - [x] **Política de privacidad de Commander Finder.** `src/pages/apps/commander-finder/privacy.astro`
       (inglés, https://silicianlabs.com/apps/commander-finder/privacy/) y su versión en
       español en `src/pages/es/apps/commander-finder/privacy.astro`.
-- [ ] **Página de soporte de Commander Finder.** App Store Connect pide una URL de soporte.
-      Crear `src/pages/apps/commander-finder/support.astro` y su versión en
-      `src/pages/es/apps/commander-finder/support.astro`.
+- [x] **Página de Commander Finder, que también es la de soporte.** App Store Connect pide una
+      URL de soporte: usar https://silicianlabs.com/apps/commander-finder/ (en español,
+      `/es/apps/commander-finder/`). Muestra la app, el email de soporte, la política de
+      privacidad y cómo borrar la cuenta. El contenido vive en
+      `src/components/apps/CommanderFinderPage.astro`.
+- [ ] **Links de las tiendas de Commander Finder.** Cuando la app esté publicada, reemplazar
+      las cajas "Coming soon" de `CommanderFinderPage.astro` por los links de Google Play y del
+      App Store.
+- [ ] **Commander Finder en la home.** Enlazar la página de la app desde la sección de
+      proyectos (hoy las tres entradas de `src/content/projects/` son plantillas en borrador).
 - [ ] **Páginas de privacidad y soporte para cada app nueva.** Por cada app, crear
       `src/pages/apps/<slug>/privacy.astro` y `support.astro`, con su versión en `src/pages/es/`,
       con los datos que recolecta esa app, los servicios con los que los comparte y cómo pedir

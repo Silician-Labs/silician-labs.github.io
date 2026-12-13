@@ -1,0 +1,504 @@
+---
+/**
+ * Commander Finder app page, shared by /apps/commander-finder/ and /es/apps/commander-finder/.
+ * The sheet frames, the project keeps its colors: only the plate's mat uses the app's own
+ * felt green, everything around it stays on the engineering pad.
+ * This URL is registered as the support URL in the stores: do not move it.
+ */
+import { Image } from 'astro:assets';
+import { getLang, localizePath } from '../../i18n';
+
+import searchEn from '../../assets/apps/commander-finder/en/02-search.png';
+import matchEn from '../../assets/apps/commander-finder/en/04-match-detail.png';
+import chatEn from '../../assets/apps/commander-finder/en/07-chat.png';
+import decksEn from '../../assets/apps/commander-finder/en/10-profile-decks.png';
+import searchEs from '../../assets/apps/commander-finder/es/02-search.png';
+import matchEs from '../../assets/apps/commander-finder/es/04-match-detail.png';
+import chatEs from '../../assets/apps/commander-finder/es/07-chat.png';
+import decksEs from '../../assets/apps/commander-finder/es/10-profile-decks.png';
+
+const lang = getLang(Astro.currentLocale);
+const app = 'Commander Finder';
+const email = 'support@silicianlabs.com';
+const privacy = localizePath('/apps/commander-finder/privacy/', lang);
+
+const copy = {
+  en: {
+    lede: 'Find Commander players near you and set up games for 3 to 6 players at a store, in a public place or at someone’s home.',
+    specs: [
+      ['Platforms', 'Android · iOS'],
+      ['Status', 'Coming soon'],
+      ['Languages', 'English · Spanish'],
+      ['Developer', 'Silician Labs'],
+    ],
+    storesLabel: 'Stores',
+    soon: 'coming soon',
+    plateTitle: `${app}, four views`,
+    plateLabel: 'Plate 1',
+    figure: 'Fig.',
+    swipe: 'swipe for more',
+    figures: [
+      {
+        src: searchEn,
+        caption: 'Filter open games by bracket and distance.',
+        alt: 'Search screen: bracket and distance filters above two open games nearby, a Bracket 3 game at a store and a Bracket 4 game in a public space.',
+      },
+      {
+        src: matchEn,
+        caption: 'See who is playing, where and when, and take an open slot.',
+        alt: 'Match screen: a Bracket 3 game at a store with two of four players signed up, two open slots and a Join button.',
+      },
+      {
+        src: chatEn,
+        caption: 'Every game has its own chat to sort out the details.',
+        alt: 'Chat screen of a Bracket 3 game where players agree on decks and arrival time.',
+      },
+      {
+        src: decksEn,
+        caption: 'Keep your decks with their bracket and a Moxfield or Archidekt link.',
+        alt: 'Profile screen listing three decks with their commander, bracket and deck links.',
+      },
+    ],
+    supportTitle: 'Support',
+    supportText:
+      'A question, a bug or something that does not work as expected? Email us and tell us your nickname and your phone model. We answer every message.',
+    supportCta: 'Email support',
+    supportSubject: 'Commander Finder support',
+    links: [
+      { label: 'Privacy policy', note: 'What data the app collects and why.', href: privacy },
+      {
+        label: 'Delete your account',
+        note: 'Email us from the address you signed up with.',
+        href: `${privacy}#delete-account`,
+      },
+    ],
+  },
+  es: {
+    lede: 'Encontrá jugadores de Commander cerca tuyo y armá partidas de 3 a 6 jugadores en una tienda, en un lugar público o en la casa de alguien.',
+    specs: [
+      ['Plataformas', 'Android · iOS'],
+      ['Estado', 'Próximamente'],
+      ['Idiomas', 'Español · Inglés'],
+      ['Desarrollo', 'Silician Labs'],
+    ],
+    storesLabel: 'Tiendas',
+    soon: 'próximamente',
+    plateTitle: `${app}, cuatro vistas`,
+    plateLabel: 'Lámina 1',
+    figure: 'Fig.',
+    swipe: 'deslizá para ver más',
+    figures: [
+      {
+        src: searchEs,
+        caption: 'Filtrá las partidas abiertas por bracket y distancia.',
+        alt: 'Pantalla de búsqueda: filtros de bracket y distancia sobre dos partidas abiertas cerca, una de Bracket 3 en una tienda y otra de Bracket 4 en un espacio público.',
+      },
+      {
+        src: matchEs,
+        caption: 'Mirá quién juega, dónde y cuándo, y ocupá un lugar libre.',
+        alt: 'Pantalla de partida: una partida de Bracket 3 en una tienda con dos de cuatro jugadores anotados, dos lugares libres y el botón para unirse.',
+      },
+      {
+        src: chatEs,
+        caption: 'Cada partida tiene su chat para coordinar los detalles.',
+        alt: 'Chat de una partida de Bracket 3 donde los jugadores acuerdan mazos y horario de llegada.',
+      },
+      {
+        src: decksEs,
+        caption: 'Guardá tus mazos con su bracket y un link de Moxfield o Archidekt.',
+        alt: 'Pantalla de perfil con tres mazos, cada uno con su comandante, bracket y link.',
+      },
+    ],
+    supportTitle: 'Soporte',
+    supportText:
+      '¿Tenés una duda, encontraste un error o algo no funciona como esperabas? Escribinos y contanos tu nickname y el modelo de tu celular. Respondemos todos los mensajes.',
+    supportCta: 'Escribir a soporte',
+    supportSubject: 'Soporte de Commander Finder',
+    links: [
+      { label: 'Política de privacidad', note: 'Qué datos recolecta la app y para qué.', href: privacy },
+      {
+        label: 'Borrar tu cuenta',
+        note: 'Escribinos desde el email con el que te registraste.',
+        href: `${privacy}#borrar-cuenta`,
+      },
+    ],
+  },
+}[lang];
+
+const stores = ['Google Play', 'App Store'];
+const mailto = `mailto:${email}?subject=${encodeURIComponent(copy.supportSubject)}`;
+---
+
+<article class="app">
+  <header class="head">
+    <div class="intro">
+      <h1>{app}</h1>
+      <p class="lede">{copy.lede}</p>
+      <ul class="stores" aria-label={copy.storesLabel}>
+        {stores.map((s) => (
+          <li class="store">
+            <span class="store__name">{s}</span>
+            <span class="store__soon hand">{copy.soon}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <dl class="specs">
+      {copy.specs.map(([k, v]) => (
+        <div>
+          <dt>{k}</dt>
+          <dd>{v}</dd>
+        </div>
+      ))}
+    </dl>
+  </header>
+
+  <section class="plate" aria-labelledby="plate-title">
+    <p class="plate__head">
+      <span>{copy.plateLabel}</span>
+      <span id="plate-title">{copy.plateTitle}</span>
+    </p>
+    <ol class="figures">
+      {copy.figures.map((f, i) => (
+        <li>
+          <figure>
+            <div class="mat">
+              <Image
+                src={f.src}
+                alt={f.alt}
+                widths={[300, 560]}
+                sizes="(max-width: 720px) 72vw, 260px"
+                loading={i < 2 ? 'eager' : 'lazy'}
+              />
+            </div>
+            <figcaption>
+              <span class="fig hand">{copy.figure} {i + 1}</span>
+              {f.caption}
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ol>
+    <p class="swipe hand" aria-hidden="true">{copy.swipe} →</p>
+  </section>
+
+  <section class="support" aria-labelledby="support-title">
+    <div class="support__main">
+      <h2 id="support-title" class="section-title">{copy.supportTitle}</h2>
+      <p>{copy.supportText}</p>
+      <a class="btn btn--primary" href={mailto}>{copy.supportCta}</a>
+      <p class="email"><a href={mailto}>{email}</a></p>
+    </div>
+    <ul class="docs">
+      {copy.links.map((l) => (
+        <li>
+          <a href={l.href}>{l.label} <span aria-hidden="true">→</span></a>
+          <p>{l.note}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</article>
+
+<style>
+  /* The app's own colors, used only inside the plate. */
+  .plate {
+    --felt: #10231c;
+    --felt-edge: #3b5a4c;
+  }
+
+  .head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+    gap: 40px 56px;
+    align-items: end;
+    padding: 64px 56px 48px;
+  }
+
+  h1 {
+    font-size: clamp(56px, 7.2vw, 96px);
+  }
+
+  .lede {
+    margin-top: 24px;
+    max-width: 34ch;
+    font-size: 22px;
+    line-height: 1.4;
+  }
+
+  .stores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Not a link yet: a dashed pen box reads as a part still to be fitted. */
+  .store {
+    display: grid;
+    gap: 2px;
+    min-width: 168px;
+    padding: 10px 20px 8px;
+    border: 2px dashed var(--pen);
+    background: var(--paper);
+  }
+
+  .store__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--ink);
+  }
+
+  .store__soon {
+    font-size: 18px;
+  }
+
+  /* Title block: ruled rows of facts, like the corner of a drawing. */
+  .specs {
+    margin: 0;
+    border: var(--line);
+    background: var(--paper);
+  }
+
+  /* Rows share one label column, sized to the longest label in either language. */
+  .specs {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+  }
+
+  .specs div {
+    display: grid;
+    grid-column: span 2;
+    grid-template-columns: subgrid;
+  }
+
+  .specs div + div {
+    border-top: var(--line);
+  }
+
+  .specs dt,
+  .specs dd {
+    margin: 0;
+    padding: 10px 16px;
+    font-size: 18px;
+  }
+
+  .specs dt {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    border-right: var(--line);
+    background: var(--pen-wash);
+  }
+
+  .specs dd {
+    font-weight: 500;
+  }
+
+  .plate {
+    margin: 0 56px;
+    border: var(--line);
+    background: var(--paper);
+  }
+
+  .plate__head {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 20px;
+    border-bottom: var(--line);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    background: var(--pen-wash);
+  }
+
+  .plate__head span:first-child {
+    white-space: nowrap;
+  }
+
+  .plate__head span:last-child {
+    text-align: right;
+  }
+
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Every column carries the same border width, so all four screens render at one size. */
+  .figures li {
+    border-left: 1.5px solid transparent;
+  }
+
+  .figures li + li {
+    border-left-color: var(--rule);
+  }
+
+  figure {
+    margin: 0;
+    height: 100%;
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+
+  .mat {
+    padding: 32px 24px;
+    background: var(--felt);
+  }
+
+  .mat img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1.5px solid var(--felt-edge);
+  }
+
+  figcaption {
+    padding: 16px 20px 20px;
+    border-top: var(--line);
+    font-size: 18px;
+    line-height: 1.4;
+  }
+
+  .fig {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 18px;
+  }
+
+  .swipe {
+    display: none;
+  }
+
+  .support {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 400px);
+    gap: 40px 56px;
+    align-items: start;
+    margin-top: 72px;
+    padding: 72px 56px;
+    border-top: var(--line);
+  }
+
+  .support__main {
+    display: grid;
+    justify-items: start;
+    gap: 24px;
+  }
+
+  .support__main p {
+    max-width: 52ch;
+    color: var(--ink-soft);
+  }
+
+  .support__main .email {
+    font-size: 18px;
+  }
+
+  .docs {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: var(--line);
+    background: var(--paper);
+  }
+
+  .docs li {
+    padding: 20px 24px;
+  }
+
+  .docs li + li {
+    border-top: var(--line);
+  }
+
+  .docs a {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 24px;
+    text-decoration: none;
+  }
+
+  .docs a:hover {
+    text-decoration: underline;
+  }
+
+  .docs p {
+    margin-top: 4px;
+    font-size: 18px;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 960px) {
+    .head,
+    .support {
+      grid-template-columns: 1fr;
+    }
+
+    .specs {
+      max-width: 420px;
+    }
+  }
+
+  /* Phones: the plate becomes a strip you swipe through, one figure at a time. */
+  @media (max-width: 720px) {
+    .head {
+      padding: 40px 20px 32px;
+    }
+
+    .lede {
+      font-size: 20px;
+    }
+
+    .store {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 10px 16px 8px;
+    }
+
+    .plate {
+      margin: 0 20px;
+    }
+
+    .figures {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      scrollbar-color: var(--pen) var(--pen-wash);
+    }
+
+    .figures li {
+      flex: 0 0 72%;
+      scroll-snap-align: start;
+    }
+
+    .mat {
+      padding: 24px 20px;
+    }
+
+    .swipe {
+      display: block;
+      margin: 0;
+      padding: 8px 20px 10px;
+      border-top: var(--line);
+      font-size: 18px;
+      text-align: right;
+    }
+
+    .support {
+      margin-top: 48px;
+      padding: 48px 20px;
+    }
+  }
+</style>
