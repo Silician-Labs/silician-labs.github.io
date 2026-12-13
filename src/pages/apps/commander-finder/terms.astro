@@ -1,0 +1,129 @@
+---
+import Page from '../../../layouts/Page.astro';
+import LegalDocument from '../../../components/LegalDocument.astro';
+
+const app = 'Commander Finder';
+const email = 'support@silicianlabs.com';
+const updated = 'December 13, 2026';
+---
+
+<Page
+  title={`Terms of Service — ${app} · Silician Labs`}
+  description={`The rules for using ${app}: who can use it, how to behave and what we are responsible for.`}
+>
+  <LegalDocument>
+    <h1>{app} Terms of Service</h1>
+    <p class="meta">Last updated: {updated}</p>
+
+    <p>
+      These terms govern your use of {app}, an app to find Commander (Magic: The Gathering) players
+      near you and set up games. The app is developed and published by <strong>Silician Labs</strong>,
+      based in Montevideo, Uruguay. By creating an account or using the app you accept these terms.
+      If you do not accept them, do not use the app.
+    </p>
+
+    <h2>1. Who can use the app</h2>
+    <ul>
+      <li>You must be <strong>at least 18 years old</strong> to create an account and use {app}.</li>
+      <li>You can only have one account, and the data you give us must be true.</li>
+      <li>You are responsible for keeping your password safe and for everything done with your account.</li>
+    </ul>
+
+    <h2>2. What the app does</h2>
+    <p>
+      {app} lets you create games, find games near you, join them and talk with the other players
+      in each game's chat. {app} only puts players in contact: <strong>we do not organize, host or
+      supervise the games</strong>, and we do not check the identity of the players or the places
+      where they meet.
+    </p>
+
+    <h2>3. Meeting other players in person</h2>
+    <p>
+      Games are played in person, with people you may not know. You decide whether to go to a game
+      and you are responsible for your own safety. We recommend:
+    </p>
+    <ul>
+      <li>Preferring stores and public places, especially the first time you play with someone.</li>
+      <li>Telling someone you trust where you are going.</li>
+      <li>Not sharing more personal data than you need to.</li>
+      <li>Leaving any game where you do not feel safe.</li>
+    </ul>
+
+    <h2>4. Rules of conduct</h2>
+    <p>When you use {app}, you must not:</p>
+    <ul>
+      <li>Harass, threaten, insult or discriminate against other players.</li>
+      <li>Publish sexual content, or any content that sexualizes or endangers minors.</li>
+      <li>Impersonate other people or use the app to deceive, scam or sell things.</li>
+      <li>Publish illegal content or content that infringes the rights of others.</li>
+      <li>Create fake games, send spam, or try to access other people's accounts or data.</li>
+      <li>Interfere with the operation of the app or try to bypass its security.</li>
+    </ul>
+    <p>
+      To report a player, a game or a message, email us at <a href={`mailto:${email}`}>{email}</a>
+      with the player's nickname and what happened.
+    </p>
+
+    <h2>5. Your content</h2>
+    <p>
+      You keep the rights to what you publish in the app (your profile, decks, games and messages).
+      You give us permission to store it and show it to other players as the app requires to work.
+      You are responsible for what you publish. We can remove content that breaks these terms.
+    </p>
+
+    <h2>6. Suspension and deletion of accounts</h2>
+    <p>
+      We can suspend or delete accounts that break these terms or put other players at risk, without
+      prior notice when the case is serious. You can delete your account whenever you want, as
+      explained in the <a href="/apps/commander-finder/privacy/#delete-account">privacy policy</a>.
+    </p>
+
+    <h2>7. Availability and changes</h2>
+    <p>
+      {app} is free and is offered “as is”. We work to keep it running, but we do not guarantee that
+      it will always be available or free of errors. We can change, add or remove features, or stop
+      offering the app, at any time.
+    </p>
+
+    <h2>8. Limitation of liability</h2>
+    <p>
+      To the extent allowed by law, Silician Labs is not responsible for what players do, say or
+      publish, for what happens during or because of the games, or for losses caused by the app not
+      being available. Nothing in these terms limits rights that the law gives you and that cannot be
+      waived.
+    </p>
+
+    <h2>9. Third parties</h2>
+    <p>
+      {app} is not affiliated with, endorsed or sponsored by Wizards of the Coast. Magic: The
+      Gathering is a trademark of Wizards of the Coast LLC. Links to Moxfield, Archidekt or other
+      sites are governed by their own terms.
+    </p>
+
+    <h2>10. Privacy</h2>
+    <p>
+      How we handle your data is explained in the
+      <a href="/apps/commander-finder/privacy/">privacy policy</a>.
+    </p>
+
+    <h2>11. Changes to these terms</h2>
+    <p>
+      If we change these terms, we publish the new version on this same page and update the date
+      above. If the change is significant, we also let you know in the app. If you keep using the
+      app after the change, you accept the new terms.
+    </p>
+
+    <h2>12. Applicable law</h2>
+    <p>
+      These terms are governed by the laws of the Oriental Republic of Uruguay. Any dispute will be
+      handled by the courts of Montevideo, unless the law gives you the right to go to the courts
+      where you live.
+    </p>
+
+    <h2>13. Contact</h2>
+    <p>
+      Silician Labs — Montevideo, Uruguay<br />
+      <a href={`mailto:${email}`}>{email}</a>
+    </p>
+  </LegalDocument>
+</Page>

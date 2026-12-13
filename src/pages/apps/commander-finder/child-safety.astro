@@ -1,0 +1,87 @@
+---
+import Page from '../../../layouts/Page.astro';
+import LegalDocument from '../../../components/LegalDocument.astro';
+
+const app = 'Commander Finder';
+const email = 'support@silicianlabs.com';
+const updated = 'December 13, 2026';
+const subject = encodeURIComponent('Child safety report');
+---
+
+<Page
+  title={`Child Safety Standards — ${app} · Silician Labs`}
+  description={`How ${app} prevents and handles child sexual abuse and exploitation.`}
+>
+  <LegalDocument>
+    <h1>{app} Child Safety Standards</h1>
+    <p class="meta">Last updated: {updated}</p>
+
+    <p>
+      {app} is an app for adults to find Commander (Magic: The Gathering) players near them and set
+      up games. It is developed and published by <strong>Silician Labs</strong>, based in
+      Montevideo, Uruguay. These standards explain how we prevent and respond to child sexual abuse
+      and exploitation (CSAE) in the app.
+    </p>
+
+    <h2>1. Zero tolerance</h2>
+    <p>
+      We do not tolerate child sexual abuse and exploitation in any form. It is forbidden to use
+      {app} to:
+    </p>
+    <ul>
+      <li>Create, share, request or link to child sexual abuse material (CSAM).</li>
+      <li>Contact, groom or try to meet minors for sexual purposes.</li>
+      <li>Sexualize minors in messages, profiles, deck names, games or any other content.</li>
+      <li>Trade in, advertise or promote the sexual exploitation of minors.</li>
+    </ul>
+
+    <h2>2. Adults only</h2>
+    <p>
+      {app} is only for people aged 18 or older, as stated in our
+      <a href="/apps/commander-finder/terms/">Terms of Service</a>. On Google Play, the app is
+      restricted so that users Google identifies as minors cannot find or download it. When we
+      learn that an account belongs to a minor, we delete it.
+    </p>
+
+    <h2>3. How to report</h2>
+    <p>
+      If you see content or behavior in {app} that may involve the abuse or exploitation of a
+      minor, email us at
+      <a href={`mailto:${email}?subject=${subject}`}>{email}</a> with the subject “Child safety
+      report”. Include, if you can, the nickname of the player, the game and what happened. You do
+      not need to send us the material itself.
+    </p>
+    <p>
+      If a child is in immediate danger, contact your local police or emergency services first.
+    </p>
+
+    <h2>4. What we do with a report</h2>
+    <ul>
+      <li>We review every child safety report as a priority, within 24 hours.</li>
+      <li>We remove the content and suspend the accounts involved while we review the case.</li>
+      <li>We permanently delete the accounts that break these standards.</li>
+      <li>
+        We report child sexual abuse material and cases of exploitation to the competent
+        authorities, including the police of the country where it happened, and we keep the data
+        the authorities may need to investigate.
+      </li>
+    </ul>
+
+    <h2>5. Compliance with the law</h2>
+    <p>
+      We comply with the child safety laws that apply to us, including those of Uruguay and of the
+      countries where {app} is available, and we cooperate with the authorities in any
+      investigation.
+    </p>
+
+    <h2>6. Child safety contact</h2>
+    <p>
+      Silician Labs is the point of contact for questions about child safety in {app} and about
+      these standards:
+    </p>
+    <p>
+      Silician Labs — Montevideo, Uruguay<br />
+      <a href={`mailto:${email}`}>{email}</a>
+    </p>
+  </LegalDocument>
+</Page>
