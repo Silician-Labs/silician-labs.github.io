@@ -196,7 +196,7 @@ const mailto = `mailto:${email}?subject=${encodeURIComponent(copy.supportSubject
       <p class="email"><a href={mailto}>{email}</a></p>
     </div>
     <ul class="docs">
-      {copy.links.map((l) => (
+      {[...copy.links].sort((a, b) => a.label.localeCompare(b.label, lang)).map((l) => (
         <li>
           <a href={l.href}>{l.label} <span aria-hidden="true">→</span></a>
           <p>{l.note}</p>
