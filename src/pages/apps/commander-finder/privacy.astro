@@ -4,7 +4,7 @@ import LegalDocument from '../../../components/LegalDocument.astro';
 
 const app = 'Commander Finder';
 const email = 'support@silicianlabs.com';
-const updated = 'December 11, 2026';
+const updated = 'December 13, 2026';
 ---
 
 <Page
@@ -102,7 +102,11 @@ const updated = 'December 11, 2026';
         <strong>Supabase</strong>: the provider that hosts the app's database and account system. It
         processes the data on our behalf and does not use it for its own purposes.
       </li>
-      <li>Authorities, only if a law or court order requires us to.</li>
+      <li>
+        Authorities, only if a law or court order requires us to, or to report child sexual abuse or
+        exploitation, as our <a href="/apps/commander-finder/child-safety/">child safety standards</a>
+        explain.
+      </li>
     </ul>
     <p>Data is encrypted in transit between the app and the servers (HTTPS).</p>
 
@@ -112,10 +116,18 @@ const updated = 'December 11, 2026';
       account, your profile, your decks, the games you created, your participation in other games
       and your messages.
     </p>
+    <p>
+      The only exception is an account involved in a child safety report: we keep the data related
+      to the case for as long as the authorities need it to investigate.
+    </p>
 
     <h2 id="delete-account">5. How to delete your account and data</h2>
     <p>
-      You can ask us to delete your account and all your data by emailing
+      You can delete your account and all your data from the app: go to <strong>Profile → Delete
+      account</strong> and type your email to confirm. The deletion is immediate and cannot be undone.
+    </p>
+    <p>
+      If you no longer have access to the app, you can ask us to delete your account by emailing
       <a href={`mailto:${email}?subject=Delete%20my%20Commander%20Finder%20account`}>{email}</a>
       from the email address you signed up with, with the subject “Delete my {app} account”. We do
       it within 30 days at most and confirm it by email.
@@ -130,8 +142,9 @@ const updated = 'December 11, 2026';
 
     <h2>7. Children</h2>
     <p>
-      {app} is not directed to children under 13, and we do not knowingly collect their data. If
-      you believe a child under 13 has given us personal data, email us and we will delete it.
+      {app} is only for people aged 18 or older, and we do not knowingly collect data from minors.
+      If you believe a minor has given us personal data, email us and we will delete their account
+      and data. Read our <a href="/apps/commander-finder/child-safety/">child safety standards</a>.
     </p>
 
     <h2>8. Changes to this policy</h2>

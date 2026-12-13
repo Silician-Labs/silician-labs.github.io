@@ -1,0 +1,95 @@
+---
+import Page from '../../../../layouts/Page.astro';
+import LegalDocument from '../../../../components/LegalDocument.astro';
+
+const app = 'Commander Finder';
+const email = 'support@silicianlabs.com';
+const updated = '13 de diciembre de 2026';
+const subject = encodeURIComponent('Denuncia de seguridad infantil');
+---
+
+<Page
+  title={`Estándares de seguridad infantil — ${app} · Silician Labs`}
+  description={`Cómo ${app} previene y responde al abuso y la explotación sexual infantil.`}
+>
+  <LegalDocument>
+    <h1>Estándares de seguridad infantil de {app}</h1>
+    <p class="meta">Última actualización: {updated}</p>
+
+    <p>
+      {app} es una app para que personas adultas encuentren jugadores de Commander (Magic: The
+      Gathering) cerca y armen partidas. La desarrolla y publica <strong>Silician Labs</strong>, con
+      base en Montevideo, Uruguay. Estos estándares explican cómo prevenimos y respondemos al abuso
+      y la explotación sexual infantil (CSAE, por sus siglas en inglés) en la app.
+    </p>
+
+    <h2>1. Tolerancia cero</h2>
+    <p>
+      No toleramos el abuso ni la explotación sexual infantil en ninguna forma. Está prohibido usar
+      {app} para:
+    </p>
+    <ul>
+      <li>Crear, compartir, pedir o enlazar material de abuso sexual infantil (CSAM, por sus siglas en inglés).</li>
+      <li>Contactar, captar o intentar encontrarse con menores de edad con fines sexuales.</li>
+      <li>Sexualizar a menores en mensajes, perfiles, nombres de mazos, partidas o cualquier otro contenido.</li>
+      <li>Comerciar, publicitar o promover la explotación sexual de menores.</li>
+    </ul>
+
+    <h2>2. Solo para mayores de edad</h2>
+    <p>
+      {app} es solo para personas de 18 años o más, como dicen nuestras
+      <a href="/es/apps/commander-finder/terms/">condiciones del servicio</a>. En Google Play, la app
+      está restringida para que los usuarios que Google identifica como menores no puedan
+      encontrarla ni descargarla. Cuando sabemos que una cuenta pertenece a un menor, la borramos.
+    </p>
+
+    <h2>3. Cómo denunciar</h2>
+    <p>
+      Si ves en {app} contenido o comportamientos que puedan implicar el abuso o la explotación de
+      un menor, escribinos a <a href={`mailto:${email}?subject=${subject}`}>{email}</a> con el
+      asunto “Denuncia de seguridad infantil”. Contanos el apodo del jugador, la partida y lo que
+      pasó, así lo encontramos en la app. <strong>No mandes, reenvíes ni guardes el material, ni
+      siquiera como prueba</strong>: hacerlo puede ser un delito.
+    </p>
+    <p>
+      Si un menor está en peligro inmediato, llamá primero a la policía: en Uruguay, al 911.
+    </p>
+
+    <h2>4. Qué hacemos con una denuncia</h2>
+    <ul>
+      <li>Revisamos las denuncias de seguridad infantil antes que cualquier otro pedido de soporte.</li>
+      <li>
+        Quitamos el contenido que no cumple estos estándares, y podemos suspender las cuentas
+        denunciadas mientras revisamos el caso.
+      </li>
+      <li>Eliminamos de forma permanente las cuentas que no cumplen estos estándares.</li>
+      <li>
+        Denunciamos el material de abuso sexual infantil y los casos de explotación ante la policía
+        uruguaya (Ministerio del Interior) y ante la CyberTipline del Centro Nacional para Niños
+        Desaparecidos y Explotados de Estados Unidos (NCMEC).
+      </li>
+      <li>
+        Conservamos los datos relacionados con el caso mientras las autoridades los necesiten para
+        investigar, aunque la cuenta se borre, como explica nuestra
+        <a href="/es/apps/commander-finder/privacy/">política de privacidad</a>.
+      </li>
+    </ul>
+
+    <h2>5. Cumplimiento de la ley</h2>
+    <p>
+      {app} está disponible en Uruguay. Cumplimos las leyes uruguayas de protección de la infancia,
+      incluida la Ley N° 17.815 sobre violencia sexual contra niños y adolescentes, y colaboramos
+      con las autoridades en cualquier investigación.
+    </p>
+
+    <h2>6. Contacto de seguridad infantil</h2>
+    <p>
+      Silician Labs es el punto de contacto para consultas sobre seguridad infantil en {app} y sobre
+      estos estándares:
+    </p>
+    <p>
+      Silician Labs — Montevideo, Uruguay<br />
+      <a href={`mailto:${email}`}>{email}</a>
+    </p>
+  </LegalDocument>
+</Page>

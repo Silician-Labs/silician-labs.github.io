@@ -21,6 +21,8 @@ const lang = getLang(Astro.currentLocale);
 const app = 'Commander Finder';
 const email = 'support@silicianlabs.com';
 const privacy = localizePath('/apps/commander-finder/privacy/', lang);
+const terms = localizePath('/apps/commander-finder/terms/', lang);
+const childSafety = localizePath('/apps/commander-finder/child-safety/', lang);
 
 const copy = {
   en: {
@@ -68,9 +70,11 @@ const copy = {
       { label: 'Privacy policy', note: 'What data the app collects and why.', href: privacy },
       {
         label: 'Delete your account',
-        note: 'Email us from the address you signed up with.',
+        note: 'From Profile in the app, or by email.',
         href: `${privacy}#delete-account`,
       },
+      { label: 'Terms of service', note: 'The rules for using the app.', href: terms },
+      { label: 'Child safety', note: 'How we prevent and handle child abuse.', href: childSafety },
     ],
   },
   es: {
@@ -118,9 +122,11 @@ const copy = {
       { label: 'Política de privacidad', note: 'Qué datos recolecta la app y para qué.', href: privacy },
       {
         label: 'Borrar tu cuenta',
-        note: 'Escribinos desde el email con el que te registraste.',
+        note: 'Desde Perfil en la app, o por email.',
         href: `${privacy}#borrar-cuenta`,
       },
+      { label: 'Condiciones del servicio', note: 'Las reglas para usar la app.', href: terms },
+      { label: 'Seguridad infantil', note: 'Cómo prevenimos y respondemos al abuso infantil.', href: childSafety },
     ],
   },
 }[lang];
