@@ -21,6 +21,19 @@ const projects = defineCollection({
       summary_es: z.string().optional(),
       order: z.number().default(99),
       screenshot: image().optional(),
+      // Spanish screenshot for /es/; falls back to `screenshot` when missing.
+      screenshot_es: image().optional(),
+      // The app's own background color, used only behind its screenshot
+      // ("the sheet frames, the project keeps its colors").
+      mat: z
+        .string()
+        .regex(/^#[0-9a-fA-F]{6}$/)
+        .optional(),
+      // The app's page on this site, without the language prefix: "/apps/<slug>/".
+      page: z
+        .string()
+        .regex(/^\/apps\/[a-z0-9-]+\/$/)
+        .optional(),
       links: z
         .object({
           appStore: z.url().optional(),

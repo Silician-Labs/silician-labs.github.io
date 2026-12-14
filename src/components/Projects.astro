@@ -1,7 +1,13 @@
 ---
+/**
+ * The studio's own apps from src/content/projects/, as a horizontal carousel of ruled cards.
+ * The sheet frames, the project keeps its colors: only the mat behind each screenshot
+ * uses the app's own color (`mat`); everything else stays on the engineering pad.
+ * The strip is native scroll-snap (swipe, trackpad, keyboard); the buttons only scroll it.
+ */
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
-import { getLang } from '../i18n';
+import { getLang, localizePath } from '../i18n';
 import { useTranslations } from '../i18n/ui';
 
 const lang = getLang(Astro.currentLocale);
@@ -9,62 +15,198 @@ const t = useTranslations(lang).projects;
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft))
   .sort((a, b) => a.data.order - b.data.order)
-  .map(({ data }) => ({
-    ...data,
-    // Spanish fields are optional: fall back to the English text.
-    name: (lang === 'es' && data.name_es) || data.name,
-    summary: (lang === 'es' && data.summary_es) || data.summary,
-  }));
+  .map(({ data }) => {
+    // Spanish fields are optional: fall back to the English ones.
+    const screenshot = (lang === 'es' && data.screenshot_es) || data.screenshot;
+    return {
+      ...data,
+      name: (lang === 'es' && data.name_es) || data.name,
+      summary: (lang === 'es' && data.summary_es) || data.summary,
+      screenshot,
+      page: data.page && localizePath(data.page, lang),
+      // Landscape screenshots (websites) fill the mat; web-only projects without one get a
+      // landscape placeholder, apps a phone-shaped one.
+      wide: screenshot ? screenshot.width > screenshot.height : data.platforms.every((p) => p === 'Web'),
+    };
+  });
 ---
 
 <section id="proyectos" class="projects" aria-labelledby="proyectos-title">
-  <h2 id="proyectos-title" class="section-title">{t.title}</h2>
+  <div class="projects__top">
+    <h2 id="proyectos-title" class="section-title">{t.title}</h2>
+    {projects.length > 1 && (
+      <div class="controls">
+        <p class="counter" aria-hidden="true">
+          <span data-current>1</span> / {projects.length}
+        </p>
+        <button class="arrow" type="button" data-prev aria-label={t.previous} disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <button class="arrow" type="button" data-next aria-label={t.next}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+      </div>
+    )}
+  </div>
+
   {projects.length === 0 && (
     <p class="empty hand">{t.empty}</p>
   )}
-  <div class="grid">
-    {projects.map((data) => (
-      <article class="project">
-        <p class="project__head"><span>{data.code}</span><span>{t.status[data.status]}</span></p>
-        <div class="card">
-          {data.screenshot ? (
-            <Image class="shot" src={data.screenshot} alt={`${t.screenshotAlt} ${data.name}`} width={600} loading="lazy" />
-          ) : (
-            <div class="shot shot--empty" aria-hidden="true">
-              <span>{t.screenshotPlaceholder}</span>
-            </div>
-          )}
-          <h3>{data.name}</h3>
-          <p>{data.summary}</p>
-          <div class="meta">
-            {data.platforms.map((p) => (
-              <span class="tag">{p}</span>
-            ))}
+
+  <ol class="track" data-track tabindex="0" aria-label={t.title}>
+    {projects.map((data, i) => (
+      <li class="slide" aria-label={`${i + 1} / ${projects.length}: ${data.name}`}>
+        <article class="project">
+          <p class="project__head"><span>{data.code}</span><span>{t.status[data.status]}</span></p>
+          <div class:list={['mat', { 'mat--wide': data.wide }]} style={data.mat ? `--mat: ${data.mat}` : undefined}>
+            {data.screenshot ? (
+              <Image
+                class="shot"
+                src={data.screenshot}
+                alt={`${t.screenshotAlt} ${data.name}`}
+                widths={data.wide ? [400, 800] : [180, 360]}
+                sizes={data.wide ? '(max-width: 720px) 80vw, 360px' : '170px'}
+                loading={i < 3 ? 'eager' : 'lazy'}
+              />
+            ) : (
+              <div class="shot shot--empty">
+                <span class="hand">{t.screenshotPlaceholder}</span>
+              </div>
+            )}
           </div>
-          {data.links && (data.links.appStore || data.links.googlePlay || data.links.web) && (
-            <div class="links">
-              {data.links.appStore && (
-                <a href={data.links.appStore} aria-label={`${data.name} ${t.onAppStore}`}>
-                  App Store <span aria-hidden="true">↗</span>
-                </a>
-              )}
-              {data.links.googlePlay && (
-                <a href={data.links.googlePlay} aria-label={`${data.name} ${t.onGooglePlay}`}>
-                  Google Play <span aria-hidden="true">↗</span>
-                </a>
-              )}
-              {data.links.web && (
-                <a href={data.links.web} aria-label={`${t.websiteOf} ${data.name}`}>
-                  Web <span aria-hidden="true">↗</span>
-                </a>
-              )}
-            </div>
-          )}
-        </div>
-      </article>
+          <div class="info">
+            <h3>{data.name}</h3>
+            <p class="summary">{data.summary}</p>
+            <ul class="tags" aria-label={t.platformsLabel}>
+              {data.platforms.map((p) => (
+                <li class="tag">{p}</li>
+              ))}
+            </ul>
+            {(data.page || data.links) && (
+              <div class="actions">
+                {data.page && (
+                  <a class="btn btn--primary" href={data.page}>
+                    {t.viewApp} <span aria-hidden="true">→</span>
+                  </a>
+                )}
+                {data.links?.googlePlay && (
+                  <a class="btn" href={data.links.googlePlay} aria-label={`${data.name} ${t.onGooglePlay}`}>
+                    Google Play <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+                {data.links?.appStore && (
+                  <a class="btn" href={data.links.appStore} aria-label={`${data.name} ${t.onAppStore}`}>
+                    App Store <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+                {data.links?.web && (
+                  <a class="btn" href={data.links.web} aria-label={`${t.websiteOf} ${data.name}`}>
+                    Web <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
+        </article>
+      </li>
     ))}
-  </div>
+  </ol>
 </section>
+
+<script>
+  // Prev/next scroll the strip by one card; the counter and the disabled states follow the
+  // scroll position, so swiping and the keyboard keep them in sync too.
+  for (const section of document.querySelectorAll<HTMLElement>('.projects')) {
+    const track = section.querySelector<HTMLElement>('[data-track]');
+    const prev = section.querySelector<HTMLButtonElement>('[data-prev]');
+    const next = section.querySelector<HTMLButtonElement>('[data-next]');
+    const current = section.querySelector<HTMLElement>('[data-current]');
+    if (!track || !prev || !next || !current) continue;
+
+    const slides = Array.from(track.children) as HTMLElement[];
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const step = () => {
+      const [a, b] = slides;
+      return b ? b.offsetLeft - a.offsetLeft : track.clientWidth;
+    };
+
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth - 1;
+      // Shows the range in view ("4–6") when several cards fit, a single number when one does.
+      const visible = Math.max(1, Math.round(track.clientWidth / step()));
+      const first = Math.min(Math.round(track.scrollLeft / step()) + 1, slides.length);
+      const last = Math.min(first + visible - 1, slides.length);
+      current.textContent = first === last ? String(first) : `${first}–${last}`;
+      prev.disabled = track.scrollLeft <= 1;
+      next.disabled = track.scrollLeft >= max;
+    };
+
+    const go = (dir: number) =>
+      track.scrollBy({ left: dir * step(), behavior: reduce.matches ? 'auto' : 'smooth' });
+
+    // Autoplay: one card every 6 s (enough to read a name and its line), back to the start
+    // after the last one. It holds while the pointer, a finger or the keyboard is on the
+    // carousel, while it is off screen or the tab is hidden, and never runs when the system
+    // asks for reduced motion.
+    const DELAY = 6000;
+    const paused = reduce.matches;
+    let held = false;
+    let inView = false;
+    let timer: number | undefined;
+
+    const advance = () => {
+      const atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 1;
+      if (atEnd) track.scrollTo({ left: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
+      else go(1);
+    };
+
+    const schedule = () => {
+      window.clearTimeout(timer);
+      timer = undefined;
+      if (paused || held || !inView || document.hidden) return;
+      timer = window.setTimeout(() => {
+        advance();
+        schedule();
+      }, DELAY);
+    };
+
+
+    const hold = (value: boolean) => {
+      held = value;
+      schedule();
+    };
+
+    section.addEventListener('mouseenter', () => hold(true));
+    section.addEventListener('mouseleave', () => hold(false));
+    section.addEventListener('focusin', () => hold(true));
+    section.addEventListener('focusout', (e) => {
+      if (!section.contains(e.relatedTarget as Node | null)) hold(false);
+    });
+    // A swipe or drag restarts the wait, so the strip never moves under the visitor's finger.
+    track.addEventListener('pointerdown', schedule, { passive: true });
+    document.addEventListener('visibilitychange', schedule);
+    new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        schedule();
+      },
+      { threshold: 0.5 },
+    ).observe(track);
+
+    prev.addEventListener('click', () => {
+      go(-1);
+      schedule();
+    });
+    next.addEventListener('click', () => {
+      go(1);
+      schedule();
+    });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+</script>
 
 <style>
   .projects {
@@ -74,22 +216,100 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft))
     border-bottom: var(--line);
   }
 
+  .projects__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 32px;
+  }
+
   .empty {
     margin: 0;
     font-size: 24px;
   }
 
-  .grid:empty {
+  /* Controls: a counter and two ruled square buttons, like keys on the drawing. */
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .counter {
+    margin-right: 8px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-soft);
+  }
+
+  .arrow {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: var(--pen-line);
+    background: var(--paper);
+    color: var(--pen-ink);
+    cursor: pointer;
+    transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .arrow svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: square;
+  }
+
+  .arrow:hover:not(:disabled) {
+    background: var(--pen);
+    color: var(--on-pen);
+  }
+
+  .arrow:disabled {
+    border-color: var(--grid-major);
+    color: var(--grid-major);
+    cursor: default;
+  }
+
+  /* The strip: three cards per view on desktop, two on tablets, one and a peek on phones. */
+  .track {
+    --gap: 32px;
+    display: flex;
+    gap: var(--gap);
+    margin: 0;
+    padding: 0 0 16px;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-color: var(--pen) var(--pen-wash);
+  }
+
+  .track:empty {
     display: none;
   }
 
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-    gap: 32px;
+  .track:focus-visible {
+    outline-offset: 6px;
+  }
+
+  .slide {
+    flex: 0 0 calc((100% - 2 * var(--gap)) / 3);
+    scroll-snap-align: start;
+    display: flex;
   }
 
   .project {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
     border: var(--line);
     background: var(--paper);
   }
@@ -107,41 +327,76 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft))
     background: var(--pen-wash);
   }
 
-  .card {
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+  /* The app's own color lives only here. The mat is a fixed window and the screen rises
+     from its bottom edge. */
+  .mat {
+    display: grid;
+    place-items: start center;
+    height: 280px;
+    padding: 32px 24px 0;
+    overflow: hidden;
+    border-bottom: var(--line);
+    background: var(--mat, var(--pen-wash));
   }
 
   .shot {
+    display: block;
     width: 100%;
-    height: 200px;
-    object-fit: contain;
-    border: 1.5px solid var(--grid-major);
+    max-width: 170px;
+    height: auto;
+    border: 1.5px solid color-mix(in srgb, var(--paper) 25%, var(--mat, var(--grid-major)));
   }
 
+  .mat--wide .shot {
+    max-width: 100%;
+  }
+
+  /* No screenshot yet: a dashed paper box, a part still to be fitted. It runs a little past
+     the window's bottom edge, so its text sits in the visible part. */
   .shot--empty {
     display: grid;
     place-items: center;
-    font-family: var(--font-hand);
-    color: var(--pen-ink);
+    width: 170px;
+    height: 264px;
+    padding: 16px;
+    border: 2px dashed var(--pen);
+    background: var(--paper);
+    text-align: center;
+  }
+
+  .mat--wide .shot--empty {
+    width: 100%;
+  }
+
+  .shot--empty span {
+    font-size: 18px;
+  }
+
+  .info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px 24px 32px;
   }
 
   h3 {
     font-size: 30px;
   }
 
-  p {
+  .summary {
     font-size: 18px;
     color: var(--ink-soft);
   }
 
-  .meta,
-  .links {
+  .tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 16px;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   .tag {
@@ -152,13 +407,36 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft))
     padding: 2px 10px;
   }
 
-  .links a {
-    font-weight: 600;
+  /* Pinned to the bottom so the buttons line up across cards. */
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: auto;
+    padding-top: 8px;
+  }
+
+  @media (max-width: 1100px) {
+    .slide {
+      flex-basis: calc((100% - var(--gap)) / 2);
+    }
   }
 
   @media (max-width: 720px) {
     .projects {
       padding: 48px 20px;
+    }
+
+    .track {
+      --gap: 16px;
+    }
+
+    .slide {
+      flex-basis: 85%;
+    }
+
+    .counter {
+      font-size: 18px;
     }
   }
 </style>

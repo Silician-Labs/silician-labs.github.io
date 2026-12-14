@@ -15,16 +15,21 @@ Lo que falta para que la web de Silician Labs esté completa. Marcar cada ítem 
 - [ ] **Links de las tiendas de Commander Finder.** Cuando la app esté publicada, reemplazar
       las cajas "Coming soon" de `CommanderFinderPage.astro` por los links de Google Play y del
       App Store.
-- [ ] **Commander Finder en la home.** Enlazar la página de la app desde la sección de
-      proyectos (hoy las tres entradas de `src/content/projects/` son plantillas en borrador).
+- [x] **Commander Finder en la home.** `src/content/projects/commander-finder.md`: la sección de
+      proyectos lo muestra con su captura sobre el verde de la app y el botón "See the app".
 - [ ] **Páginas de privacidad y soporte para cada app nueva.** Por cada app, crear
       `src/pages/apps/<slug>/privacy.astro` y `support.astro`, con su versión en `src/pages/es/`,
       con los datos que recolecta esa app, los servicios con los que los comparte y cómo pedir
       el borrado de la cuenta. Estas URLs quedan registradas en las tiendas: no moverlas después
       de publicarlas.
-- [ ] **Apps reales en `src/content/projects/`.** Las tres entradas actuales son plantillas con
-      `draft: true`. Completar nombre, descripción, plataformas, capturas y links, y pasar
-      `draft` a `false`.
+- [x] **Proyectos en la home.** `src/content/projects/` tiene Commander Finder, Padel Uy, Nivel
+      Health, ManaBinder, DRV Padel y DRV Padel web, en un carrusel (tres tarjetas a la vista en
+      escritorio, dos en tablet, una en celular). Las que tienen `page` muestran "See the app".
+- [ ] **Capturas que faltan.** Padel Uy y Nivel Health (del teléfono por adb, en inglés y
+      español, a `screenshot` y `screenshot_es`), ManaBinder (con una colección cargada) y DRV
+      Padel (con el servidor andando; el login publicado trae un email precargado).
+- [ ] **Nombre de la landing de DRV Padel.** La captura de `padel-web` todavía dice
+      "PadeliteUY"; renovarla cuando la landing use el nombre DRV Padel.
 
 ## Contacto
 
