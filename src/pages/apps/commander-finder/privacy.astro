@@ -4,7 +4,7 @@ import LegalDocument from '../../../components/LegalDocument.astro';
 
 const app = 'Commander Finder';
 const email = 'support@silicianlabs.com';
-const updated = 'December 13, 2026';
+const updated = 'December 15, 2026';
 ---
 
 <Page
@@ -60,8 +60,8 @@ const updated = 'December 13, 2026';
     <h3>Location</h3>
     <ul>
       <li>
-        With your permission, the app uses the <strong>approximate location of your device</strong>
-        while you are using it, to show you nearby games. That location is used to calculate
+        With your permission, the app uses the <strong>location of your device</strong>, which can be
+        precise, while you are using it. To show you nearby games, that location is used to calculate
         distances and <strong>is not stored</strong>.
       </li>
       <li>
@@ -69,6 +69,15 @@ const updated = 'December 13, 2026';
         to other players: they only see the approximate distance in kilometers. The address is shown
         according to what you choose when creating the game: always, once the game is full, or only
         through the chat.
+      </li>
+      <li>
+        If you create a game without an address, or with one that cannot be found on the map,{' '}
+        <strong>we store the location of your device at that moment as the game's venue</strong>.
+        To avoid it, enter a complete address or choose a store from the list.
+      </li>
+      <li>
+        To find the address you type, the app uses your phone's map service (for example, Google's on
+        Android), which receives that address.
       </li>
       <li>You can deny the location permission. In that case you will not be able to search for nearby games.</li>
     </ul>
@@ -101,6 +110,10 @@ const updated = 'December 13, 2026';
       <li>
         <strong>Supabase</strong>: the provider that hosts the app's database and account system. It
         processes the data on our behalf and does not use it for its own purposes.
+      </li>
+      <li>
+        <strong>Resend</strong>: the provider that sends the app's emails, such as the code to reset
+        your password. It receives your email address and the content of those emails, on our behalf.
       </li>
       <li>
         Authorities, only if a law or court order requires us to, or to report child sexual abuse or
