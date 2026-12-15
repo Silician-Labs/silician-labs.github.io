@@ -4,7 +4,7 @@ import LegalDocument from '../../../../components/LegalDocument.astro';
 
 const app = 'Commander Finder';
 const email = 'support@silicianlabs.com';
-const updated = '13 de diciembre de 2026';
+const updated = '15 de diciembre de 2026';
 ---
 
 <Page
@@ -63,15 +63,24 @@ const updated = '13 de diciembre de 2026';
     <h3>Ubicación</h3>
     <ul>
       <li>
-        Con tu permiso, la app usa la <strong>ubicación aproximada del dispositivo</strong> mientras
-        la estás usando, para mostrarte partidas cercanas. Esa ubicación se usa para calcular
-        distancias y <strong>no se guarda</strong>.
+        Con tu permiso, la app usa la <strong>ubicación del dispositivo</strong>, que puede ser
+        precisa, mientras la estás usando. Para mostrarte partidas cercanas, esa ubicación se usa
+        para calcular distancias y <strong>no se guarda</strong>.
       </li>
       <li>
         Cuando creás una partida, guardamos las coordenadas del lugar de la partida. Nunca se
         muestran a otros jugadores: solo ven la distancia aproximada en kilómetros. La dirección se
         muestra según lo que elijas al crear la partida: siempre, cuando la partida se completa, o
         solo por el chat.
+      </li>
+      <li>
+        Si creás una partida sin dirección, o con una que no se encuentra en el mapa,{' '}
+        <strong>guardamos la ubicación de tu dispositivo en ese momento como lugar de la partida</strong>.
+        Para evitarlo, escribí una dirección completa o elegí una tienda de la lista.
+      </li>
+      <li>
+        Para ubicar la dirección que escribís, la app usa el servicio de mapas de tu teléfono (por
+        ejemplo, el de Google en Android), que recibe esa dirección.
       </li>
       <li>
         Podés negar el permiso de ubicación. En ese caso no vas a poder buscar partidas cercanas.
@@ -109,6 +118,10 @@ const updated = '13 de diciembre de 2026';
       <li>
         <strong>Supabase</strong>: el proveedor que aloja la base de datos y el sistema de cuentas
         de la app. Procesa los datos en nuestro nombre y no los usa para fines propios.
+      </li>
+      <li>
+        <strong>Resend</strong>: el proveedor que envía los emails de la app, como el código para
+        cambiar tu contraseña. Recibe tu email y el contenido de esos mensajes, en nuestro nombre.
       </li>
       <li>
         Autoridades, solo si una ley u orden judicial nos obliga a hacerlo, o para denunciar abuso o
